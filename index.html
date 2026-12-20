@@ -276,6 +276,20 @@
   .h15 .valid{margin-top:20px}
   .h15 .cond .fil{font-size:23px;padding:16px 0}
   .h15 .cond .fil:first-child{border-top:2px solid var(--navy)}
+  /* 14 aspiracional */
+  .m14{position:relative;height:424px;margin-top:40px}
+  .m14 .hilo{position:absolute;height:2px;background:var(--navy);transform:translateY(-1px)}
+  .m14 .punto{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--navy);box-shadow:0 0 0 5px #FFFFFF,0 0 0 7px var(--navy);transform:translate(-50%,-50%)}
+  .m14 .ficha{position:absolute;top:0;right:0;padding:26px 30px 22px;border:2px solid var(--navy);background:#FFFFFF}
+  .ficha .fh{margin:0 0 10px;font-size:27px;font-weight:600;line-height:1.2;color:var(--navy)}
+  .ficha div{display:grid;grid-template-columns:150px 1fr;column-gap:16px;padding:9px 0;border-bottom:1px solid var(--filete);font-size:21px;line-height:1.3}
+  .ficha div b{font-weight:600;color:var(--navy)}
+  .ficha div span{color:var(--tinta)}
+  .ficha .fx{margin:14px 0 0;font-size:34px;font-weight:500;letter-spacing:-.02em;color:var(--oxford-deep);text-align:right}
+  .resp{display:grid;grid-template-columns:repeat(4,1fr);column-gap:48px;margin-top:auto}
+  .resp div{padding-top:18px;border-top:3px solid var(--navy)}
+  .resp b{display:block;font-size:31px;font-weight:500;line-height:1.15;letter-spacing:-.015em;color:var(--navy)}
+  .resp span{display:block;margin-top:10px;font-size:22px;line-height:1.35;color:var(--tinta-2)}
 </style>
 </head>
 <body>
@@ -531,49 +545,53 @@
   <div class="folio"><img src="img/pulso-reducida-color.svg" alt="Pulso"><span>13</span></div>
 </section>
 
-<!-- 14 · LO QUE VA A TENER EN LA MANO (los entregables de la lámina anterior, sobre el mapa de hoy) -->
+<!-- 14 · LO QUE VA A TENER EN LA MANO (mapa de hoy + la ficha que tendrá cada potrero + las respuestas) -->
 <section data-label="En la mano" data-screen-label="14" class="s13b">
   <div class="pag">
     <h2 class="titulo">Lo que va a tener en la mano</h2>
-    <p class="sub">Su campo entero, potrero por potrero, en Google Earth, en PDF y en Excel.</p>
-    <div class="g10">
-      <div>
-        <div class="mapa">
-          <img src="img/mapa-retiros.svg" alt="Potreros de Palo Santo por retiro">
-          <span class="lb" style="left:11.9%;top:45.6%">Retiro 4</span>
-          <span class="lb" style="left:46.6%;top:36.4%">Retiro 2</span>
-          <span class="lb" style="left:43.9%;top:78.2%">Retiro 1</span>
-          <span class="lb" style="left:73.9%;top:44.9%">Central</span>
-          <span class="lb" style="left:89.8%;top:56.2%">Retiro 3</span>
-        </div>
+    <p class="sub">Su campo entero, potrero por potrero. En Google Earth, en PDF y en Excel.</p>
+    <div class="m14">
+      <div class="mapa" style="width:1100px">
+        <img src="img/mapa-retiros.svg" alt="Potreros de Palo Santo por retiro">
+        <span class="lb" style="left:11.9%;top:45.6%">Retiro 4</span>
+        <span class="lb" style="left:46.6%;top:36.4%">Retiro 2</span>
+        <span class="lb" style="left:43.9%;top:78.2%">Retiro 1</span>
+        <span class="lb" style="left:73.9%;top:44.9%">Central</span>
       </div>
-      <div class="mano">
-        <h4>Cada potrero</h4>
-        <ul><li>Superficie, aguada y estado de la pastura</li><li>Capacidad de carga, en verano y en invierno</li><li>Las mejoras que necesita, con su prioridad</li></ul>
-        <h4>Cada retiro</h4>
-        <ul><li>Qué limita primero: el pasto o el agua</li><li>El balance de pasto y el de agua</li></ul>
-        <h4>Todo el campo</h4>
-        <ul><li>Kilos de carne y resultado en USD, hoy y con las mejoras</li></ul>
+      <i class="hilo" style="left:1006px;top:254px;width:174px"></i>
+      <i class="punto" style="left:1006px;top:254px"></i>
+      <div class="ficha" style="left:1180px">
+        <p class="fh">Cada potrero, con su ficha</p>
+        <div><b>Superficie</b><span>Medida</span></div>
+        <div><b>Aguada</b><span>Cuál le da agua y a qué distancia</span></div>
+        <div><b>Pastura</b><span>Especie, cobertura y enmalezamiento</span></div>
+        <div><b>Carga</b><span>En verano y en invierno</span></div>
+        <div><b>Mejora</b><span>Qué hacer y con qué prioridad</span></div>
+        <p class="fx">× 496 potreros</p>
       </div>
     </div>
-    <p class="fuente abajo">Mapa de potreros de hoy. El del diagnóstico suma todo lo que se releva en la visita.</p>
+    <div class="resp">
+      <div><b>Cuánta hacienda puede tener</b><span>Potrero por potrero, en verano y en invierno.</span></div>
+      <div><b>Qué lo frena, retiro por retiro</b><span>Si el techo lo pone el pasto o el agua.</span></div>
+      <div><b>Dónde mejorar primero</b><span>Y qué cambia con cada mejora.</span></div>
+      <div><b>Cuánto más puede dar</b><span>En kilos de carne y en dólares, hoy y con las mejoras.</span></div>
+    </div>
   </div>
   <div class="folio"><img src="img/pulso-reducida-color.svg" alt="Pulso"><span>14</span></div>
 </section>
 
-<!-- 15 · COTIZACIÓN (Emilio 20/12: 0,35 US$ por ha evaluada sobre 23.590 ha de pastura; movilidad 1.200 con 100 de hotel; sin firmas, sin jornadas ni km) -->
+<!-- 15 · COTIZACIÓN (Emilio 20/12: total 8.800 = 7.600 relevamiento y diagnóstico + 1.200 movilidad con 100 de hotel; sin firmas, sin jornadas ni km) -->
 <section data-label="Cotización" data-screen-label="15" class="s11">
   <div class="pag">
     <h2 class="titulo">Honorarios y próximos pasos</h2>
     <div class="g16 h15">
       <div>
-        <div class="precio"><b>USD 0,35</b><span>por hectárea evaluada, por única vez</span></div>
         <table class="cot">
           <thead><tr><th>Concepto</th><th>Al iniciar</th><th>Contra entrega</th><th>Total</th></tr></thead>
           <tbody>
-            <tr><td><b>Relevamiento y diagnóstico</b><span>23.590 ha de pastura × USD 0,35</span></td><td>USD 4.129</td><td>USD 4.128</td><td>USD 8.257</td></tr>
+            <tr><td><b>Relevamiento y diagnóstico</b><span>Equivale a USD 0,32 por hectárea evaluada, sobre 23.590 ha de pastura</span></td><td>USD 3.800</td><td>USD 3.800</td><td>USD 7.600</td></tr>
             <tr><td><b>Movilidad</b><span>Traslados y alojamiento</span></td><td>USD 1.200</td><td>—</td><td>USD 1.200</td></tr>
-            <tr class="t"><td>Total · IVA incluido</td><td>USD 5.329</td><td>USD 4.128</td><td>USD 9.457</td></tr>
+            <tr class="t"><td>Total · IVA incluido</td><td>USD 5.000</td><td>USD 3.800</td><td>USD 8.800</td></tr>
           </tbody>
         </table>
         <p class="valid">Válida hasta el 16/01/2027.</p>
