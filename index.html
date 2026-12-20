@@ -80,6 +80,7 @@
   .m4 .k{display:block;margin-top:28px;font-weight:400;line-height:.82;letter-spacing:-.05em;color:var(--navy);font-variant-numeric:tabular-nums}
   .m4 .k.g{font-size:136px}
   .m4 .k.p{font-size:88px;color:var(--oxford-deep)}
+  .m4 .k small{margin-left:12px;font-size:28px;font-weight:500;letter-spacing:0;color:var(--tinta-2)}
   .m4 .e{margin-top:14px;font-size:23px;line-height:1.3;color:var(--navy)}
   .m4 .n{margin-top:28px;font-size:19px;color:var(--tinta-2)}
   .m4 hr{border:0;border-top:1px solid var(--filete);margin:34px 0 0}
@@ -206,6 +207,26 @@
   #presentar svg{width:16px;height:16px}
   #presentar[hidden]{display:none}
   @media print{#presentar{display:none !important}}
+  /* 12 y 13: foto, íconos y franja de entregables */
+  .releva{display:grid;grid-template-columns:560px 1fr;grid-template-rows:1080px}
+  .releva .foto-r{background:url(img/cierre-nelore.jpg) 42% 50%/cover no-repeat}
+  .releva .der{padding:104px var(--margen) 140px 96px;display:flex;flex-direction:column}
+  .releva .folio{left:656px}
+  .g2x{display:grid;grid-template-columns:1fr 1fr;column-gap:72px;margin-top:52px}
+  .gr+.gr{margin-top:44px}
+  .gr h3{display:flex;align-items:center;gap:16px;margin:0;padding-bottom:12px;border-bottom:3px solid var(--navy);font-weight:500;font-size:32px;line-height:1.15;letter-spacing:-.015em;color:var(--navy)}
+  .gr .ic{flex:none;width:48px;height:48px;color:var(--oxford)}
+  .gr p{margin:0;padding:13px 0;border-bottom:1px solid var(--filete);font-size:25px;line-height:1.35;color:var(--tinta)}
+  .gr p b{font-weight:600;color:var(--navy)}
+  .calc{display:grid;grid-template-columns:1fr 1fr;column-gap:96px;margin-top:44px}
+  .calc .gr+.gr{margin-top:0}
+  .calc .gr p{font-size:25px;padding:12px 0}
+  .entrega{margin:auto calc(-1 * var(--margen)) 0;padding:34px var(--margen) 40px;background:var(--navy);color:#FFFFFF}
+  .entrega .et{margin:0 0 22px;font-size:24px;color:var(--oxford-claro)}
+  .e7{display:grid;grid-template-columns:repeat(7,1fr);column-gap:28px}
+  .e7 .ic-e{display:block;width:48px;height:48px;color:var(--oxford-claro);margin-bottom:14px}
+  .e7 b{display:block;font-size:22px;font-weight:600;line-height:1.2}
+  .e7 span{display:block;margin-top:6px;font-size:18px;line-height:1.35;color:rgba(255,255,255,.78)}
 </style>
 </head>
 <body>
@@ -286,12 +307,12 @@
 <section data-label="Cuánto ganan y producen" data-screen-label="04" class="s04">
   <div class="pag">
     <h2 class="titulo">Cuánto ganan y cuánto producen</h2>
-    <p class="sub">Empresas del Chaco que ganan, por hectárea ganadera.</p>
+    <p class="sub">Margen bruto antes del alquiler de la tierra y kilos de carne, por hectárea ganadera. Empresas del Chaco que ganan.</p>
     <div class="m4">
-      <div><h3>Recría</h3><span class="k g">121</span><p class="e">US$/ha de margen bruto antes del alquiler de la tierra</p><hr><span class="k p">193</span><p class="e">kg de carne por ha</p><p class="n">6 cierres de 6 empresas</p></div>
-      <div><h3>Recría y terminación a pasto</h3><span class="k g">155</span><p class="e">US$/ha de margen bruto antes del alquiler de la tierra</p><hr><span class="k p">132</span><p class="e">kg de carne por ha</p><p class="n">11 cierres de 8 empresas</p></div>
-      <div><h3>Ciclo completo</h3><span class="k g">131</span><p class="e">US$/ha de margen bruto antes del alquiler de la tierra</p><hr><span class="k p">113</span><p class="e">kg de carne por ha</p><p class="n">15 cierres de 9 empresas</p></div>
-      <div><h3>Cría</h3><span class="k g">110</span><p class="e">US$/ha de margen bruto antes del alquiler de la tierra</p><hr><span class="k p">102</span><p class="e">kg de carne por ha</p><p class="n">3 cierres de 2 empresas</p></div>
+      <div><h3>Recría</h3><span class="k g">121<small>US$/ha</small></span><hr><span class="k p">193<small>kg/ha</small></span><p class="n">6 cierres de 6 empresas</p></div>
+      <div><h3>Recría y terminación a pasto</h3><span class="k g">155<small>US$/ha</small></span><hr><span class="k p">132<small>kg/ha</small></span><p class="n">11 cierres de 8 empresas</p></div>
+      <div><h3>Ciclo completo</h3><span class="k g">131<small>US$/ha</small></span><hr><span class="k p">113<small>kg/ha</small></span><p class="n">15 cierres de 9 empresas</p></div>
+      <div><h3>Cría</h3><span class="k g">110<small>US$/ha</small></span><hr><span class="k p">102<small>kg/ha</small></span><p class="n">3 cierres de 2 empresas</p></div>
     </div>
     <p class="fuente abajo">Cierres de gestión de empresas ganaderas del Chaco con margen positivo, ejercicios 2023-24 y 2024-25. En US$ al tipo de cambio promedio de cada ejercicio, sin la tenencia. El alquiler de la tierra, unos 50 US$/ha, no está descontado.</p>
   </div>
@@ -435,35 +456,19 @@
 </section>
 
 <!-- 12 · QUÉ SE RELEVA -->
-<section data-label="Qué se releva" data-screen-label="12" class="s09">
-  <div class="pag">
+<section data-label="Qué se releva" data-screen-label="12" class="s09 releva">
+  <div class="foto-r"></div>
+  <div class="der">
     <h2 class="titulo">Qué se releva en el campo</h2>
-    <div class="cols c4">
+    <p class="sub">Cuatro jornadas, retiro por retiro, con el encargado.</p>
+    <div class="g2x">
       <div>
-        <h3>El establecimiento</h3>
-        <div class="it"><b>Cada potrero</b><p>Superficie, sector, aguada, corral de manejo y estado general, en una ficha por potrero.</p></div>
-        <div class="it"><b>Uso del suelo y sectores</b><p>Pastura, monte, cortinas y caminos, verificados sobre el mapa de la empresa.</p></div>
+        <div class="gr"><h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18.5l-3 -1.5l-6 3v-13l6 -3l6 3l6 -3v7.5" /><path d="M9 4v13" /><path d="M15 7v5.5" /><path d="M21.121 20.121a3 3 0 1 0 -4.242 0c.418 .419 1.125 1.045 2.121 1.879c1.051 -.89 1.759 -1.516 2.121 -1.879z" /><path d="M19 18v.01" /></svg><span>El establecimiento</span></h3><p><b>Cada potrero:</b> superficie, aguada y estado</p><p><b>Uso del suelo:</b> pastura, monte y caminos</p></div>
+        <div class="gr"><h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v4h16v-4z" /><path d="M6 16v4h4v-4m0 -4v-6l-2 -2l-2 2v6" /><path d="M14 16v4h4v-4m0 -4v-6l-2 -2l-2 2v6" /></svg><span>Infraestructura</span></h3><p><b>Alambrados:</b> tramos a reparar</p><p><b>Corrales y mangas:</b> cepo y balanza</p><p><b>Caminos:</b> lo que corta la lluvia</p><p><b>Casco y retiros:</b> viviendas, galpones y energía</p><p><b>Maquinarias y equipos:</b> inventario y estado</p></div>
       </div>
       <div>
-        <h3>Infraestructura</h3>
-        <div class="it"><b>Alambrados</b><p>Perimetral e internos: tipo, estado y tramos a reparar.</p></div>
-        <div class="it"><b>Corrales y mangas</b><p>Estado, capacidad, manga, cepo y balanza.</p></div>
-        <div class="it"><b>Caminos y accesos</b><p>Transitabilidad y puntos que se cortan con la lluvia.</p></div>
-        <div class="it"><b>Viviendas e instalaciones</b><p>Casco, retiros, galpones, energía y comunicaciones.</p></div>
-        <div class="it"><b>Maquinarias y equipos</b><p>Inventario y estado de uso.</p></div>
-      </div>
-      <div>
-        <h3>Agua</h3>
-        <div class="it"><b>Inventario de aguadas</b><p>Tajamares, tanques, bebederos, pozos, molinos y bombas: ubicación, tipo y estado.</p></div>
-        <div class="it"><b>Capacidad hídrica</b><p>Volumen de cada aguada, hectáreas que abastece y días de agua con el rodeo actual.</p></div>
-        <div class="it"><b>Cobertura por potrero</b><p>Qué aguada abastece a cada potrero, cuánto camina la hacienda y qué potreros no tienen agua propia.</p></div>
-      </div>
-      <div>
-        <h3>Pasturas y hacienda</h3>
-        <div class="it"><b>Estado de las pasturas</b><p>Especie, cobertura, malezas, renoval y suelo desnudo, con una calificación por potrero.</p></div>
-        <div class="it"><b>Limpieza y renovación</b><p>Superficie a limpiar, resembrar o renovar, por potrero y por prioridad.</p></div>
-        <div class="it"><b>Hacienda declarada</b><p>Existencias por categoría, en unidades ganaderas y por sector. Sin conteo.</p></div>
-        <div class="it"><b>Manejo actual</b><p>Sistema productivo, calendario, sanidad, reproducción y rotación de potreros.</p></div>
+        <div class="gr"><h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.502 19.423c2.602 2.105 6.395 2.105 8.996 0c2.602 -2.105 3.262 -5.708 1.566 -8.546l-4.89 -7.26c-.42 -.625 -1.287 -.803 -1.936 -.397a1.376 1.376 0 0 0 -.41 .397l-4.893 7.26c-1.695 2.838 -1.035 6.441 1.567 8.546z" /></svg><span>Agua</span></h3><p><b>Aguadas:</b> tajamares, tanques, pozos y bombas</p><p><b>Capacidad:</b> días de agua con el rodeo actual</p><p><b>Cobertura:</b> potreros sin agua propia</p></div>
+        <div class="gr"><h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a10 10 0 1 0 20 0" /><path d="M12 19a10 10 0 0 1 10 -10" /><path d="M2 9a10 10 0 0 1 10 10" /><path d="M12 4a9.7 9.7 0 0 1 2.99 7.5" /><path d="M9.01 11.5a9.7 9.7 0 0 1 2.99 -7.5" /></svg><span>Pasturas y hacienda</span></h3><p><b>Pasturas:</b> especie, cobertura, malezas y renoval</p><p><b>Limpieza y renovación:</b> superficie y prioridad</p><p><b>Hacienda:</b> existencias declaradas por categoría</p><p><b>Manejo:</b> calendario, sanidad y rotación</p></div>
       </div>
     </div>
   </div>
@@ -474,35 +479,11 @@
 <section data-label="Qué se calcula y se entrega" data-screen-label="13" class="s10">
   <div class="pag">
     <h2 class="titulo">Qué se calcula y qué se entrega</h2>
-    <div class="cols c3">
-      <div>
-        <h3>Capacidad y balances</h3>
-        <div class="it"><b>Capacidad de carga</b><p>Unidades ganaderas por hectárea de cada potrero y sector, en verano y en invierno.</p></div>
-        <div class="it"><b>Carga actual</b><p>La hacienda declarada contra la capacidad: dónde sobra pasto y dónde hay sobrecarga.</p></div>
-        <div class="it"><b>Balance forrajero</b><p>Oferta de pasto mes a mes contra el consumo del rodeo.</p></div>
-        <div class="it"><b>Balance hídrico</b><p>Agua disponible contra el consumo en el mes más seco, por sector.</p></div>
-        <div class="it"><b>Qué limita primero</b><p>Si el techo de carga lo pone el pasto o el agua, sector por sector.</p></div>
-      </div>
-      <div>
-        <h3>Diagnóstico y potencial</h3>
-        <div class="it"><b>Puntos críticos</b><p>Lo que hoy frena la producción o pone en riesgo la hacienda, por urgencia.</p></div>
-        <div class="it"><b>Mejoras posibles</b><p>Aguadas, divisiones, limpieza, renovación y rotación, con su efecto y su prioridad.</p></div>
-        <div class="it"><b>Potencial productivo</b><p>Carga y kilos de carne por hectárea y totales: los actuales y los que se alcanzan con las mejoras.</p></div>
-        <div class="it"><b>Resultado productivo en USD</b><p>La producción valorizada por hectárea y para todo el campo: actual, potencial y la brecha.</p></div>
-      </div>
-      <div>
-        <h3>Qué se entrega</h3>
-        <ul class="ent">
-          <li><b>Informe de diagnóstico</b>En PDF, con su memoria de cálculo.</li>
-          <li><b>Resumen ejecutivo</b>Una hoja.</li>
-          <li><b>Mapa del diagnóstico</b>En Google Earth y en PDF.</li>
-          <li><b>Planilla de potreros y balances</b>En Excel, mes a mes y por sector.</li>
-          <li><b>Mejoras priorizadas</b>Qué hacer, en qué orden y con qué efecto.</li>
-          <li><b>Registro fotográfico</b>Georreferenciado, por sector.</li>
-          <li><b>Reunión de resultados</b>Con la empresa y su equipo.</li>
-        </ul>
-      </div>
+    <div class="calc">
+      <div class="gr"><h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20l10 0" /><path d="M6 6l6 -1l6 1" /><path d="M12 3l0 17" /><path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0" /><path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0" /></svg><span>Capacidad y balances</span></h3><p><b>Capacidad de carga:</b> de cada potrero, en verano y en invierno</p><p><b>Carga actual:</b> dónde sobra pasto y dónde hay sobrecarga</p><p><b>Balance forrajero:</b> el pasto de cada mes contra el consumo del rodeo</p><p><b>Balance hídrico:</b> el agua del mes más seco contra el consumo</p><p><b>Qué limita primero:</b> el pasto o el agua, sector por sector</p></div>
+      <div class="gr"><h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19l16 0" /><path d="M4 15l4 -6l4 2l4 -5l4 4" /></svg><span>Diagnóstico y potencial</span></h3><p><b>Puntos críticos:</b> lo que hoy frena la producción, por urgencia</p><p><b>Mejoras posibles:</b> aguadas, divisiones, limpieza y rotación</p><p><b>Potencial productivo:</b> carga y kilos de carne, hoy y con las mejoras</p><p><b>Resultado productivo en USD:</b> actual, potencial y la brecha</p></div>
     </div>
+    <div class="entrega"><p class="et">Qué se entrega</p><div class="e7"><div><svg class="ic-e" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M5 12v-7a2 2 0 0 1 2 -2h7l5 5v4" /><path d="M5 18h1.5a1.5 1.5 0 0 0 0 -3h-1.5v6" /><path d="M17 18h2" /><path d="M20 15h-3v6" /><path d="M11 15v6h1a2 2 0 0 0 2 -2v-2a2 2 0 0 0 -2 -2h-1z" /></svg><b>Informe de diagnóstico</b><span>En PDF, con su memoria de cálculo</span></div><div><svg class="ic-e" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" /><path d="M9 9l1 0" /><path d="M9 13l6 0" /><path d="M9 17l6 0" /></svg><b>Resumen ejecutivo</b><span>Una hoja</span></div><div><svg class="ic-e" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M11.5 3a17 17 0 0 0 0 18" /><path d="M12.5 3a17 17 0 0 1 0 18" /></svg><b>Mapa del diagnóstico</b><span>En Google Earth y en PDF</span></div><div><svg class="ic-e" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" /><path d="M8 11h8v7h-8z" /><path d="M8 15h8" /><path d="M11 11v7" /></svg><b>Planilla de potreros</b><span>En Excel, mes a mes y por sector</span></div><div><svg class="ic-e" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6h9" /><path d="M11 12h9" /><path d="M12 18h8" /><path d="M4 16a2 2 0 1 1 4 0c0 .591 -.5 1 -1 1.5l-3 2.5h4" /><path d="M6 10v-6l-2 2" /></svg><b>Mejoras priorizadas</b><span>Qué hacer, en qué orden y con qué efecto</span></div><div><svg class="ic-e" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2" /><path d="M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /></svg><b>Registro fotográfico</b><span>Georreferenciado, por sector</span></div><div><svg class="ic-e" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /><path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /></svg><b>Reunión de resultados</b><span>Con la empresa y su equipo</span></div></div></div>
   </div>
   <div class="folio"><img src="img/pulso-reducida-color.svg" alt="Pulso"><span>13</span></div>
 </section>
