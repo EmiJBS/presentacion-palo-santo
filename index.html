@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulso Management · Estancia Palo Santo</title>
+<!-- Presentación para la reunión con Palo Santo (20/12/2026). Se presenta, no se envía.
+     Metodología en dos láminas (esquema de gestión económica, jun-2025), referencias, Palo Santo y propuesta.
+     Sistema visual: el de la presentación de servicios (Presentacion para Clientes\presentacion.html).
+     Cifras: Establecimientos\Palo Santo\.claude\presentacion\datos.py -> datos.json (casos que ganan, anónimos).
+     Mapa: .claude\presentacion\mapa.py -> img\mapa-retiros.svg. Bitácora: .claude\bitacora.md -->
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root{
+    --navy:#1D3263; --navy-deep:#16264B;
+    --oxford:#5894BF; --oxford-deep:#3B739B; --oxford-claro:#9FC2DB; --suave:#E8EDF0;
+    --tinta:#232B3D; --tinta-2:#596276;
+    --filete:rgba(29,50,99,.16);
+    --sans:'IBM Plex Sans',sans-serif;
+    --margen:128px; --panel:760px;
+  }
+  html,body{margin:0;padding:0;background:var(--suave)}
+  *{box-sizing:border-box}
+  section{position:relative;background:#FFFFFF;color:var(--tinta);font-family:var(--sans);font-size:29px;line-height:1.45;overflow:hidden}
+  p{margin:0}
+  p,li{text-wrap:pretty}
+  h2,h3,h4{text-wrap:balance}
+
+  /* ── Sistema ── */
+  .pag{height:100%;padding:104px var(--margen) 140px;display:flex;flex-direction:column}
+  .folio{position:absolute;left:var(--margen);right:var(--margen);bottom:56px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+  .folio img{height:34px;display:block}
+  .folio span{font-size:22px;color:var(--tinta-2);font-variant-numeric:tabular-nums}
+  .titulo{margin:0;font-weight:500;font-size:76px;line-height:1.04;letter-spacing:-.03em;color:var(--navy)}
+  .sub{margin-top:16px;font-size:28px;line-height:1.4;color:var(--tinta-2)}
+  .remate{font-weight:500;font-size:32px;line-height:1.3;letter-spacing:-.012em;color:var(--navy)}
+  .remate::before{content:"";display:block;width:56px;height:3px;background:var(--oxford);margin-bottom:20px}
+  .fuente{font-size:19px;line-height:1.4;color:var(--tinta-2)}
+  .abajo{margin-top:auto}
+
+  /* ── 01 Portada ── */
+  .portada .foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+  .portada .panel{position:absolute;left:var(--margen);bottom:var(--margen);width:1000px;background:#FFFFFF;padding:60px 72px}
+  .portada .panel img{height:96px;display:block}
+  .portada h1{margin:52px 0 0;font-weight:500;font-size:84px;line-height:1.04;letter-spacing:-.03em;color:var(--navy)}
+  .portada .serv{margin-top:36px;padding-top:22px;border-top:1px solid var(--filete);font-size:26px;color:var(--navy)}
+
+  /* ── 02 Cómo medimos ── */
+  .g2{display:grid;grid-template-columns:1fr 1fr;column-gap:120px;margin-top:56px}
+  .g2 h3{margin:0 0 22px;font-weight:500;font-size:34px;letter-spacing:-.015em;color:var(--oxford-deep)}
+  .esc{list-style:none;margin:0;padding:0}
+  .esc li{display:grid;grid-template-columns:40px 1fr;align-items:baseline;padding:9px 0;font-size:27px;line-height:1.3}
+  .esc li i{font-style:normal;font-size:30px;color:var(--oxford);text-align:center}
+  .esc li span small{display:block;font-size:21px;color:var(--tinta-2)}
+  .esc li.st{font-weight:600;color:var(--navy)}
+  .esc li.st span{background:var(--suave);padding:6px 16px;margin-left:-16px}
+  .esc li.fin span{background:var(--navy);color:#FFFFFF;padding:8px 16px;margin-left:-16px;font-weight:600}
+  .acts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .acts div{border:2px solid var(--navy);padding:14px 20px;font-size:26px;font-weight:600;color:var(--navy);line-height:1.2}
+  .acts div small{display:block;margin-top:4px;font-size:20px;font-weight:400;color:var(--tinta-2)}
+  .acts-nota{margin:14px 0 18px;font-size:22px;color:var(--tinta-2)}
+
+  /* ── 03 Por qué así ── */
+  .g3{display:grid;grid-template-columns:560px 1fr;column-gap:120px;margin-top:64px;flex:1;min-height:0}
+  .preg{display:flex;flex-direction:column;gap:30px;padding:36px 0 0 40px;border-left:4px solid var(--oxford)}
+  .preg p{font-size:40px;line-height:1.15;font-weight:500;letter-spacing:-.015em;color:var(--navy)}
+  .raz{list-style:none;margin:0;padding:0}
+  .raz li{display:grid;grid-template-columns:90px 1fr;column-gap:24px;padding:26px 0;border-top:1px solid var(--filete)}
+  .raz li:last-child{border-bottom:1px solid var(--filete)}
+  .raz b{font-weight:400;font-size:72px;line-height:.85;letter-spacing:-.04em;color:var(--oxford)}
+  .raz h4{margin:0;font-size:32px;font-weight:600;line-height:1.2;color:var(--navy)}
+  .raz p{margin-top:8px;font-size:25px;line-height:1.4}
+
+  /* ── 04 Referencias ── */
+  .m4{display:grid;grid-template-columns:repeat(4,1fr);margin-top:72px}
+  .m4>div{padding:0 52px;border-left:1px solid var(--filete)}
+  .m4>div:first-child{padding-left:0;border-left:0}
+  .m4>div:last-child{padding-right:0}
+  .m4 h3{margin:0;min-height:2.3em;font-weight:500;font-size:36px;line-height:1.15;letter-spacing:-.02em;color:var(--navy)}
+  .m4 .k{display:block;margin-top:28px;font-weight:400;line-height:.82;letter-spacing:-.05em;color:var(--navy);font-variant-numeric:tabular-nums}
+  .m4 .k.g{font-size:136px}
+  .m4 .k.p{font-size:88px;color:var(--oxford-deep)}
+  .m4 .e{margin-top:14px;font-size:23px;line-height:1.3;color:var(--navy)}
+  .m4 .n{margin-top:28px;font-size:19px;color:var(--tinta-2)}
+  .m4 hr{border:0;border-top:1px solid var(--filete);margin:34px 0 0}
+
+  /* ── 05 Mapa ── */
+  .g10{display:grid;grid-template-columns:1170px 1fr;column-gap:72px;margin-top:40px;align-items:start}
+  .mapa{position:relative;width:1170px}
+  .mapa img{display:block;width:100%}
+  .mapa .lb{position:absolute;transform:translate(-50%,-50%);text-align:center;font-size:21px;line-height:1.15;font-weight:600;color:var(--navy);white-space:nowrap;background:#FFFFFF;padding:6px 12px;box-shadow:0 0 0 1px rgba(29,50,99,.18)}
+  .mapa .lb small{display:block;font-size:18px;font-weight:400}
+  .ret .fil{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:11px 0;border-bottom:1px solid var(--filete);font-size:23px}
+  .ret .fil b{font-weight:500;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .ret .fil span small{display:block;font-size:18px;color:var(--tinta-2)}
+  .ret .fil.tot{border-bottom:0;padding-top:16px}
+  .ret .fil.tot span{font-weight:600;color:var(--navy)}
+  .ret .fil.tot b{font-size:36px}
+  .ley{display:flex;gap:28px;margin-top:18px;font-size:19px;color:var(--tinta-2)}
+  .ley i{display:inline-block;width:18px;height:18px;margin-right:8px;vertical-align:-2px}
+
+  /* ── 06 Lo que podría ganar ── */
+  .pot{margin-top:44px}
+  .pot.seis{margin-top:32px}
+  .pot.seis .pr{padding:14px 0}
+  .pr.min .bar{background:transparent;box-shadow:inset 0 0 0 2px var(--oxford)}
+  .pr span small{font-weight:400}
+  .pr{display:grid;grid-template-columns:470px 1fr 330px;align-items:center;column-gap:36px;padding:20px 0;border-bottom:1px solid var(--filete);font-size:30px;color:var(--navy)}
+  .pr:first-child{border-top:1px solid var(--filete)}
+  .pr .bar{height:44px;background:var(--oxford-claro)}
+  .pr.top .bar{background:var(--navy)}
+  .pr.top span,.pr.top b{font-weight:600}
+  .pr span small{display:block;margin-top:2px;font-size:21px;font-weight:500;color:var(--oxford-deep)}
+  .pr.c{padding:14px 0;font-size:27px}
+  .pot.ocho{margin-top:28px}
+  .pot.ocho .pr.c{padding:8px 0}
+  .pot.quince{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;column-gap:72px}
+  .pot.quince .pr.c{grid-template-columns:190px 1fr 190px;column-gap:24px;padding:8px 0}
+  .pr.c .bar{height:34px}
+  .pr.c b{font-size:32px}
+  .pr b{font-weight:500;font-size:38px;letter-spacing:-.015em;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+  /* ── 07 Qué hacemos ── */
+  .dos{display:grid;grid-template-columns:repeat(2,1fr);margin-top:64px;max-width:1400px}
+  .dos>div{padding:0 72px;border-left:1px solid var(--filete)}
+  .dos>div:first-child{padding-left:0;border-left:0}
+  .dos .n{display:block;font-weight:400;font-size:160px;line-height:.8;letter-spacing:-.04em;color:var(--oxford)}
+  .dos h3{margin:36px 0 0;font-weight:500;font-size:44px;line-height:1.1;letter-spacing:-.02em;color:var(--navy)}
+  .dos p{margin-top:24px;font-size:30px;line-height:1.35}
+  .dos p.para{margin-top:30px;padding-top:24px;border-top:1px solid var(--filete);font-size:26px;line-height:1.45;color:var(--navy)}
+
+  /* ── 08 Apertura de la propuesta ── */
+  .apertura{display:grid;grid-template-columns:var(--panel) 1fr;grid-template-rows:1080px}
+  .apertura .izq{color:#FFFFFF;display:flex;flex-direction:column;background:var(--navy)}
+  .apertura .foto-ap{flex:none;height:400px;background-size:cover;background-repeat:no-repeat}
+  .apertura .bloque-ap{flex:1;min-height:0;display:flex;flex-direction:column;padding:52px 72px 140px var(--margen)}
+  .apertura .pre{font-size:24px;color:var(--oxford-claro)}
+  .apertura h2{margin:10px 0 0;font-weight:500;font-size:52px;line-height:1.05;letter-spacing:-.025em;color:#FFFFFF}
+  .apertura .lead{margin-top:22px;font-size:26px;line-height:1.4;color:rgba(255,255,255,.88)}
+  .apertura .izq .remate{margin-top:auto;font-size:27px;color:#FFFFFF}
+  .apertura .izq .remate::before{background:var(--oxford-claro)}
+  .apertura .der{padding:96px var(--margen) 130px 88px;display:flex;flex-direction:column;justify-content:center}
+  .pasos{list-style:none;margin:0;padding:0}
+  .pasos li{display:grid;grid-template-columns:64px 230px 1fr;column-gap:28px;align-items:baseline;padding:20px 0;border-top:1px solid var(--filete)}
+  .pasos li:last-child{border-bottom:1px solid var(--filete)}
+  .pasos b{font-weight:400;font-size:38px;line-height:1;letter-spacing:-.03em;color:var(--oxford-deep)}
+  .pasos h3{margin:0;font-size:28px;line-height:1.2;font-weight:600;color:var(--navy)}
+  .pasos p{font-size:24px;line-height:1.4}
+  .nec{margin-top:44px}
+  .nec h4{margin:0 0 4px;font-size:26px;font-weight:600;color:var(--navy)}
+  .nec ul{margin:0;padding:0;list-style:none}
+  .nec li{position:relative;padding:9px 0 9px 26px;font-size:23px;line-height:1.38}
+  .nec li::before{content:"";position:absolute;left:0;top:22px;width:10px;height:10px;background:var(--oxford)}
+
+  /* ── 09 y 10: qué se releva, qué se calcula ── */
+  .cols{display:grid;column-gap:52px;margin-top:40px}
+  .cols.c4{grid-template-columns:repeat(4,1fr)}
+  .cols.c3{grid-template-columns:1fr 1fr 1fr}
+  .cols h3{margin:0;padding-bottom:14px;border-bottom:3px solid var(--navy);font-weight:500;font-size:32px;line-height:1.15;letter-spacing:-.015em;color:var(--navy)}
+  .it{padding:13px 0;border-bottom:1px solid var(--filete)}
+  .it b{display:block;font-size:23px;font-weight:600;line-height:1.25;color:var(--navy)}
+  .it p{margin-top:4px;font-size:21px;line-height:1.36;color:var(--tinta)}
+  .ent{list-style:none;margin:0;padding:0}
+  .ent li{padding:12px 0;border-bottom:1px solid var(--filete);font-size:21px;line-height:1.36}
+  .ent li b{display:block;font-size:23px;font-weight:600;color:var(--navy)}
+
+  /* ── 11 Cotización ── */
+  .g16{display:grid;grid-template-columns:1fr 600px;column-gap:80px;margin-top:40px}
+  .cot{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  .cot th{padding:0 0 12px 24px;white-space:nowrap;border-bottom:2px solid var(--navy);font-size:21px;font-weight:600;color:var(--navy);text-align:right}
+  .cot th:first-child,.cot td:first-child{text-align:left;white-space:normal;padding-left:0}
+  .cot td{padding:16px 0 16px 24px;white-space:nowrap;border-bottom:1px solid var(--filete);font-size:24px;text-align:right;vertical-align:top}
+  .cot td:first-child b{display:block;font-weight:600;color:var(--navy)}
+  .cot td:first-child span{display:block;margin-top:4px;font-size:20px;color:var(--tinta-2)}
+  .cot tr.t td{border-bottom:0;padding-top:20px;font-size:28px;font-weight:600;color:var(--navy)}
+  .cot tr.t td:last-child{font-size:44px;font-weight:500;letter-spacing:-.02em}
+  .cond .fil{display:grid;grid-template-columns:170px 1fr;gap:20px;font-size:21px;line-height:1.38;padding:11px 0;border-bottom:1px solid var(--filete)}
+  .cond .fil span{font-weight:600;color:var(--navy)}
+  .valid{margin-top:14px;font-size:20px;color:var(--tinta-2)}
+  .firmas{display:flex;justify-content:space-between;margin-top:auto;padding-top:26px;border-top:1px solid var(--filete)}
+  .firmas div{font-size:21px;line-height:1.4;color:var(--tinta-2)}
+  .firmas div:last-child{text-align:right}
+  .firmas b{display:block;font-size:25px;font-weight:600;color:var(--navy)}
+
+  /* ── 08 Puente: el número de Palo Santo ── */
+  .puente{display:grid;grid-template-columns:760px 1fr;grid-template-rows:1080px}
+  .puente .foto-p{background:url(img/apertura-hacienda-video.jpg) 50% 62%/cover no-repeat}
+  .puente .der{padding:0 var(--margen) 60px 120px;display:flex;flex-direction:column;justify-content:center}
+  .puente h2{margin:0;font-weight:500;font-size:88px;line-height:1.04;letter-spacing:-.03em;color:var(--navy)}
+  .puente .lead{margin-top:36px;max-width:900px;font-size:32px;line-height:1.4;color:var(--tinta)}
+  .puente .ancla{margin-top:72px;padding-top:36px;border-top:1px solid var(--filete);max-width:900px}
+  .puente .ancla b{display:block;font-weight:400;font-size:120px;line-height:.9;letter-spacing:-.045em;color:var(--navy);font-variant-numeric:tabular-nums}
+  .puente .ancla span{display:block;margin-top:18px;font-size:27px;color:var(--tinta-2)}
+
+  /* ── 13 Lo que va a tener en la mano ── */
+  .mano h4{margin:0;padding-bottom:10px;border-bottom:2px solid var(--navy);font-size:26px;font-weight:600;color:var(--navy)}
+  .mano ul{list-style:none;margin:0 0 34px;padding:0}
+  .mano ul:last-child{margin-bottom:0}
+  .mano li{padding:10px 0;border-bottom:1px solid var(--filete);font-size:22px;line-height:1.35}
+
+  /* ── Botón para presentar (pantalla completa) ── */
+  #presentar{position:fixed;top:16px;right:16px;z-index:2147483647;display:flex;align-items:center;gap:8px;padding:10px 18px;border:0;background:#1D3263;color:#FFFFFF;font:500 15px/1 'IBM Plex Sans',sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(22,38,75,.25)}
+  #presentar:hover{background:#3B739B}
+  #presentar svg{width:16px;height:16px}
+  #presentar[hidden]{display:none}
+  @media print{#presentar{display:none !important}}
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+<!-- 01 · PORTADA -->
+<section data-label="Portada" data-screen-label="01" class="s01 portada">
+  <img class="foto" src="img/portada-7787.jpg" alt="">
+  <div class="panel">
+    <img src="img/pulso-principal-color.svg" alt="Pulso Management">
+    <h1>Lo que el campo<br>puede dar</h1>
+    <div class="serv">Estancia Palo Santo S.A.</div>
+  </div>
+</section>
+
+<!-- 02 · CÓMO MEDIMOS (esquema de gestión económica) -->
+<section data-label="Cómo medimos" data-screen-label="02" class="s02">
+  <div class="pag">
+    <h2 class="titulo">Cómo medimos</h2>
+    <p class="sub">Primero cada actividad, después la empresa.</p>
+    <div class="g2">
+      <div>
+        <h3>En cada actividad</h3>
+        <ul class="esc">
+          <li><i></i><span>Ventas − compras ± diferencia de inventario</span></li>
+          <li class="st"><i>=</i><span>Ingreso neto</span></li>
+          <li><i>−</i><span>Gastos directos variables<small>Sanidad, suplementación, alimentación</small></span></li>
+          <li class="st"><i>=</i><span>Contribución marginal</span></li>
+          <li><i>−</i><span>Gastos directos fijos<small>Personal, mantenimiento, arrendamiento de la tierra</small></span></li>
+          <li class="st"><i>=</i><span>Margen bruto</span></li>
+          <li><i>−</i><span>Amortizaciones ± tenencia</span></li>
+          <li class="fin"><i>=</i><span>Margen bruto total</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>En la empresa</h3>
+        <div class="acts">
+          <div>Ganadería<small>Cría, recría, terminación</small></div>
+          <div>Cabaña<small>Vende sus toros a la cría</small></div>
+          <div>Maquinarias<small>Cobra sus trabajos</small></div>
+          <div>Inmobiliaria<small>Cobra el arrendamiento</small></div>
+        </div>
+        <p class="acts-nota">Cada una con su propio margen bruto.</p>
+        <ul class="esc">
+          <li class="st"><i>Σ</i><span>Márgenes brutos de las actividades</span></li>
+          <li><i>−</i><span>Gastos de administración y estructura</span></li>
+          <li class="st"><i>=</i><span>Resultado operativo</span></li>
+          <li><i>−</i><span>Intereses e impuestos</span></li>
+          <li class="fin"><i>=</i><span>Resultado neto</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="folio"><img src="img/pulso-reducida-color.svg" alt="Pulso"><span>2</span></div>
+</section>
+
+<!-- 03 · POR QUÉ ASÍ -->
+<section data-label="Por qué así" data-screen-label="03" class="s03">
+  <div class="pag">
+    <h2 class="titulo">Por qué medimos así</h2>
+    <div class="g3">
+      <div class="preg">
+        <p>¿Ganamos o perdimos este año?</p>
+        <p>¿Por qué?</p>
+        <p>¿Qué corregir y qué mantener?</p>
+      </div>
+      <ol class="raz">
+        <li><b>1</b><div><h4>Lo producido, separado del precio</h4><p>La tenencia va aparte: el margen muestra lo que produjo el campo, no lo que subió la hacienda.</p></div></li>
+        <li><b>2</b><div><h4>Cada negocio con su margen</h4><p>La tierra, las maquinarias y la cabaña cobran lo que dan a precio de mercado. Así se ve qué negocio gana.</p></div></li>
+        <li><b>3</b><div><h4>Por hectárea y con normas comunes</h4><p>Se compara contra otras empresas y entre los retiros del mismo campo.</p></div></li>
+      </ol>
+    </div>
+  </div>
+  <div class="folio"><img src="img/pulso-reducida-color.svg" alt="Pulso"><span>3</span></div>
+</section>
+
+<!-- 04 · CUÁNTO GANAN Y CUÁNTO PRODUCEN -->
+<section data-label="Cuánto ganan y producen" data-screen-label="04" class="s04">
+  <div class="pag">
+    <h2 class="titulo">Cuánto ganan y cuánto producen</h2>
+    <p class="sub">Empresas del Chaco que ganan, por hectárea ganadera.</p>
+    <div class="m4">
+      <div><h3>Recría</h3><span class="k g">121</span><p class="e">US$/ha de margen bruto antes del alquiler de la tierra</p><hr><span class="k p">193</span><p class="e">kg de carne por ha</p><p class="n">6 cierres de 6 empresas</p></div>
+      <div><h3>Recría y terminación a pasto</h3><span class="k g">155</span><p class="e">US$/ha de margen bruto antes del alquiler de la tierra</p><hr><span class="k p">132</span><p class="e">kg de carne por ha</p><p class="n">11 cierres de 8 empresas</p></div>
+      <div><h3>Ciclo completo</h3><span class="k g">131</span><p class="e">US$/ha de margen bruto antes del alquiler de la tierra</p><hr><span class="k p">113</span><p class="e">kg de carne por ha</p><p class="n">15 cierres de 9 empresas</p></div>
+      <div><h3>Cría</h3><span class="k g">110</span><p class="e">US$/ha de margen bruto antes del alquiler de la tierra</p><hr><span class="k p">102</span><p class="e">kg de carne por ha</p><p class="n">3 cierres de 2 empresas</p></div>
+    </div>
+    <p class="fuente abajo">Cierres de gestión de empresas ganaderas del Chaco con margen positivo, ejercicios 2023-24 y 2024-25. En US$ al tipo de cambio promedio de cada ejercicio, sin la tenencia. El alquiler de la tierra, unos 50 US$/ha, no está descontado.</p>
+  </div>
+  <div class="folio"><img src="img/pulso-reducida-color.svg" alt="Pulso"><span>4</span></div>
+</section>
+
+<!-- 05 · 2025-26: 15 empresas (detalle en .claude/bitacora.md) -->
+<section data-label="Este año" data-screen-label="05" class="s04c">
+  <div class="pag">
+    <h2 class="titulo">Este año, las quince ganaron</h2>
+    <p class="sub">Ejercicio 2025-26. Margen bruto por hectárea ganadera de quince empresas del Chaco.</p>
+    <div class="pot quince"><div class="col"><div class="pr c"><span>Empresa A</span><div class="bar" style="width:100%"></div><b>274 US$/ha</b></div><div class="pr c"><span>Empresa B</span><div class="bar" style="width:98%"></div><b>269 US$/ha</b></div><div class="pr c"><span>Empresa C</span><div class="bar" style="width:98%"></div><b>268 US$/ha</b></div><div class="pr c"><span>Empresa D</span><div class="bar" style="width:83%"></div><b>227 US$/ha</b></div><div class="pr c"><span>Empresa E</span><div class="bar" style="width:80%"></div><b>218 US$/ha</b></div><div class="pr c"><span>Empresa F</span><div class="bar" style="width:78%"></div><b>214 US$/ha</b></div><div class="pr c"><span>Empresa G</span><div class="bar" style="width:71%"></div><b>195 US$/ha</b></div><div class="pr c"><span>Empresa H</span><div class="bar" style="width:65%"></div><b>178 US$/ha</b></div></div><div class="col"><div class="pr c"><span>Empresa I</span><div class="bar" style="width:62%"></div><b>170 US$/ha</b></div><div class="pr c"><span>Empresa J</span><div class="bar" style="width:56%"></div><b>155 US$/ha</b></div><div class="pr c"><span>Empresa K</span><div class="bar" style="width:56%"></div><b>152 US$/ha</b></div><div class="pr c"><span>Empresa L</span><div class="bar" style="width:48%"></div><b>131 US$/ha</b></div><div class="pr c"><span>Empresa M</span><div class="bar" style="width:41%"></div><b>112 US$/ha</b></div><div class="pr c"><span>Empresa N</span><div class="bar" style="width:37%"></div><b>102 US$/ha</b></div><div class="pr c"><span>Empresa O</span><div class="bar" style="width:18%"></div><b>48 US$/ha</b></div><div class="pr c top"><span>Promedio</span><div class="bar" style="width:68%"></div><b>187 US$/ha</b></div></div></div>
+    <p class="remate abajo">Las de ciclo completo, el modelo de Palo Santo: 229 US$/ha.</p>
+    <p class="fuente" style="margin-top:24px">Gestiones 2025-26 de quince empresas ganaderas del Chaco, todas con la misma metodología. Promedio ponderado por hectárea ganadera. Antes del alquiler de la tierra, sin la tenencia. Ciclo completo: las cinco empresas con ese modelo.</p>
+  </div>
+  <div class="folio"><img src="img/pulso-reducida-color.svg" alt="Pulso"><span>5</span></div>
+</section>
+
+<!-- 06 · PALO SANTO EN EL MAPA -->
+<section data-label="Palo Santo" data-screen-label="06" class="s05">
+  <div class="pag">
+    <h2 class="titulo">Palo Santo: cinco campos en uno</h2>
+    <p class="sub">Cada retiro tiene la escala de una empresa ganadera entera, y puede tener sus propios números.</p>
+    <div class="g10">
+      <div>
+        <div class="mapa">
+          <img src="img/mapa-retiros.svg" alt="Potreros de Palo Santo por retiro">
+          <span class="lb" style="left:11.9%;top:45.6%">Retiro 4<small>2.581 ha</small></span>
+          <span class="lb" style="left:46.6%;top:36.4%">Retiro 2<small>5.688 ha</small></span>
+          <span class="lb" style="left:43.9%;top:78.2%">Retiro 1<small>6.022 ha</small></span>
+          <span class="lb" style="left:73.9%;top:44.9%">Central<small>5.082 ha</small></span>
+          <span class="lb" style="left:89.8%;top:56.2%">Retiro 3<small>4.217 ha</small></span>
+        </div>
+        <div class="ley"><span><i style="background:#3B739B"></i>Potreros, con un color por retiro</span><span><i style="background:#DDE3D6"></i>Reserva, cortinas y caminos</span></div>
+      </div>
+      <div class="ret">
+        <div class="fil"><span>Retiro 1<small>120 potreros</small></span><b>6.022 ha</b></div>
+        <div class="fil"><span>Retiro 2<small>112 potreros</small></span><b>5.688 ha</b></div>
+        <div class="fil"><span>Central<small>129 potreros</small></span><b>5.082 ha</b></div>
+        <div class="fil"><span>Retiro 3<small>85 potreros</small></span><b>4.217 ha</b></div>
+        <div class="fil"><span>Retiro 4<small>50 potreros</small></span><b>2.581 ha</b></div>
+        <div class="fil tot"><span>Pastura neta<small>496 potreros en 44.930 ha</small></span><b>23.590 ha</b></div>
+      </div>
+    </div>
+    <p class="fuente abajo">Superficie neta de pastura, sin cortinas ni caminos, medida por imagen satelital sobre el plano de potreros de la empresa (enero de 2025). Se verifica en el relevamiento.</p>
+  </div>
+  <div class="folio"><img src="img/pulso-reducida-color.svg" alt="Pulso"><span>6</span></div>
+</section>
+
+<!-- 07 · LO QUE PODRÍA GANAR PALO SANTO (pastura neta × margen bruto de las empresas que ganan) -->
+<section data-label="Lo que podría ganar" data-screen-label="07" class="s06">
+  <div class="pag">
+    <h2 class="titulo">Lo que podría ganar Palo Santo</h2>
+    <p class="sub">Sus 23.590 ha de pastura, de un mínimo de 100 US$/ha al margen de las empresas que ganan. Por año.</p>
+    <div class="pot seis"><div class="pr min"><span>Como mínimo<small>100 US$/ha</small></span><div class="bar" style="width:62%"></div><b>USD 2,4 millones</b></div><div class="pr"><span>Cría<small>110 US$/ha</small></span><div class="bar" style="width:68%"></div><b>USD 2,6 millones</b></div><div class="pr"><span>Recría<small>121 US$/ha</small></span><div class="bar" style="width:75%"></div><b>USD 2,9 millones</b></div><div class="pr"><span>Recría y terminación a pasto<small>155 US$/ha</small></span><div class="bar" style="width:96%"></div><b>USD 3,7 millones</b></div><div class="pr top"><span>Ciclo completo, como Palo Santo<small>Promedio de 3 ejercicios · 162 US$/ha</small></span><div class="bar" style="width:100%"></div><b>USD 3,8 millones</b></div></div>
+    <p class="remate abajo">El diagnóstico dice cuánto puede producir el campo, qué lo limita y qué falta para llegar.</p>
+    <p class="fuente" style="margin-top:24px">Margen bruto de las láminas 4 y 5 por la pastura neta; ciclo completo: promedio de 2023-24, 2024-25 y 2025-26. Antes del alquiler de la tierra, amortizaciones, estructura, intereses e impuestos; sin tenencia ni cabaña.</p>
+  </div>
+  <div class="folio"><img src="img/pulso-reducida-color.svg" alt="Pulso"><span>7</span></div>
+</section>
+
+<!-- 08 · CADA RETIRO, UNA EMPRESA (pastura neta de cada retiro × margen del ciclo completo, sin alquiler) -->
+<section data-label="Cada retiro" data-screen-label="08" class="s07b">
+  <div class="pag">
+    <h2 class="titulo">Cada retiro, una empresa</h2>
+    <p class="sub">Por año, con el margen promedio del ciclo completo en los últimos tres ejercicios: 162 US$/ha.</p>
+    <div class="g10">
+      <div>
+        <div class="mapa">
+          <img src="img/mapa-retiros.svg" alt="Potreros de Palo Santo por retiro">
+          <span class="lb" style="left:11.9%;top:45.6%">Retiro 4<small>USD 0,42 M</small></span>
+          <span class="lb" style="left:46.6%;top:36.4%">Retiro 2<small>USD 0,92 M</small></span>
+          <span class="lb" style="left:43.9%;top:78.2%">Retiro 1<small>USD 0,98 M</small></span>
+          <span class="lb" style="left:73.9%;top:44.9%">Central<small>USD 0,82 M</small></span>
+          <span class="lb" style="left:89.8%;top:56.2%">Retiro 3<small>USD 0,68 M</small></span>
+        </div>
+      </div>
+      <div class="ret">
+        <div class="fil"><span>Retiro 1<small>6.022 ha</small></span><b>USD 0,98 M</b></div>
+        <div class="fil"><span>Retiro 2<small>5.688 ha</small></span><b>USD 0,92 M</b></div>
+        <div class="fil"><span>Central<small>5.082 ha</small></span><b>USD 0,82 M</b></div>
+        <div class="fil"><span>Retiro 3<small>4.217 ha</small></span><b>USD 0,68 M</b></div>
+        <div class="fil"><span>Retiro 4<small>2.581 ha</small></span><b>USD 0,42 M</b></div>
+        <div class="fil tot"><span>Palo Santo<small>23.590 ha</small></span><b>USD 3,8 M</b></div>
+      </div>
+    </div>
+    <p class="fuente abajo">Pastura neta de cada retiro por el margen bruto promedio del ciclo completo en empresas del Chaco que ganan: 121 US$/ha en 2023-24, 136 en 2024-25 y 229 en 2025-26. Antes del alquiler de la tierra, amortizaciones, estructura, intereses e impuestos; sin la cabaña, que se mide aparte.</p>
+  </div>
+  <div class="folio"><img src="img/pulso-reducida-color.svg" alt="Pulso"><span>8</span></div>
+</section>
+
+<!-- 09 · PUENTE: EL NÚMERO DE PALO SANTO (23.590 ha × 10 US$/ha) -->
+<section data-label="El número de Palo Santo" data-screen-label="09" class="s08b puente">
+  <div class="foto-p"></div>
+  <div class="der">
+    <h2>¿Cuál es el número<br>de Palo Santo?</h2>
+    <p class="lead">Lo deciden su pasto, su agua, sus potreros y su hacienda, retiro por retiro. Eso es lo que mide el diagnóstico.</p>
+    <div class="ancla"><b>USD 236.000</b><span>por año, por cada 10 dólares de diferencia en el margen por hectárea, en sus 23.590 ha</span></div>
+  </div>
+</section>
+
+<!-- 10 · QUÉ HACEMOS (texto de la presentación de servicios; sin registros e informes) -->
+<section data-label="Qué hacemos" data-screen-label="10" class="s07">
+  <div class="pag">
+    <h2 class="titulo">Qué hacemos</h2>
+    <div class="dos">
+      <div><span class="n">1</span><h3>Proyectos<br>de inversión</h3><p>Les decimos si el proyecto se paga, armamos la carpeta y la presentamos al banco.</p><p class="para">Para quien va a invertir y necesita un crédito.</p></div>
+      <div><span class="n">2</span><h3>Gestión del<br>establecimiento</h3><p>Los acompañamos en la planificación, o nos hacemos cargo de todo el campo.</p><p class="para">Para la empresa ganadera que no tiene tiempo de conducir el campo, o quiere decidir con un equipo técnico al lado.</p></div>
+    </div>
+  </div>
+  <div class="folio"><img src="img/pulso-reducida-color.svg" alt="Pulso"><span>10</span></div>
+</section>
+
+<!-- 11 · LA PROPUESTA: EL ENCARGO (propuesta del 17/12) -->
+<section data-label="Relevamiento y diagnóstico" data-screen-label="11" class="s08 apertura">
+  <div class="izq">
+    <div class="foto-ap" style="background-image:url(img/apertura-corral.jpg);background-position:50% 50%"></div>
+    <div class="bloque-ap">
+      <p class="pre">Nuestra propuesta</p>
+      <h2>Relevamiento y diagnóstico del establecimiento</h2>
+      <p class="lead">Un cuadro completo de cómo está hoy Palo Santo, qué lo limita y cuánto más podría producir.</p>
+      <p class="remate">Todo verificado en el campo, calculado y entregado por escrito.</p>
+    </div>
+  </div>
+  <div class="der">
+    <ol class="pasos">
+      <li><b>01</b><h3>Visita al campo</h3><p>Cuatro jornadas, sector por sector, con el encargado. Registro fotográfico georreferenciado.</p></li>
+      <li><b>02</b><h3>Procesamiento</h3><p>Mapa del diagnóstico, capacidad de carga, balances forrajero e hídrico y potencial del establecimiento.</p></li>
+      <li><b>03</b><h3>Entrega y presentación</h3><p>Informe escrito, mapa y planillas, y una reunión para recorrer los resultados con la empresa y su equipo.</p></li>
+    </ol>
+    <div class="nec">
+      <h4>Qué necesitamos de la empresa</h4>
+      <ul>
+        <li>Una persona que conozca el campo y acompañe la recorrida.</li>
+        <li>Las existencias de hacienda por categoría y, si se llevan, por sector o por potrero.</li>
+        <li>La información disponible del establecimiento: les remitimos el listado.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="folio"><img src="img/pulso-reducida-reverso.svg" alt="Pulso"><span>11</span></div>
+</section>
+
+<!-- 12 · QUÉ SE RELEVA -->
+<section data-label="Qué se releva" data-screen-label="12" class="s09">
+  <div class="pag">
+    <h2 class="titulo">Qué se releva en el campo</h2>
+    <div class="cols c4">
+      <div>
+        <h3>El establecimiento</h3>
+        <div class="it"><b>Cada potrero</b><p>Superficie, sector, aguada, corral de manejo y estado general, en una ficha por potrero.</p></div>
+        <div class="it"><b>Uso del suelo y sectores</b><p>Pastura, monte, cortinas y caminos, verificados sobre el mapa de la empresa.</p></div>
+      </div>
+      <div>
+        <h3>Infraestructura</h3>
+        <div class="it"><b>Alambrados</b><p>Perimetral e internos: tipo, estado y tramos a reparar.</p></div>
+        <div class="it"><b>Corrales y mangas</b><p>Estado, capacidad, manga, cepo y balanza.</p></div>
+        <div class="it"><b>Caminos y accesos</b><p>Transitabilidad y puntos que se cortan con la lluvia.</p></div>
+        <div class="it"><b>Viviendas e instalaciones</b><p>Casco, retiros, galpones, energía y comunicaciones.</p></div>
+        <div class="it"><b>Maquinarias y equipos</b><p>Inventario y estado de uso.</p></div>
+      </div>
+      <div>
+        <h3>Agua</h3>
+        <div class="it"><b>Inventario de aguadas</b><p>Tajamares, tanques, bebederos, pozos, molinos y bombas: ubicación, tipo y estado.</p></div>
+        <div class="it"><b>Capacidad hídrica</b><p>Volumen de cada aguada, hectáreas que abastece y días de agua con el rodeo actual.</p></div>
+        <div class="it"><b>Cobertura por potrero</b><p>Qué aguada abastece a cada potrero, cuánto camina la hacienda y qué potreros no tienen agua propia.</p></div>
+      </div>
+      <div>
+        <h3>Pasturas y hacienda</h3>
+        <div class="it"><b>Estado de las pasturas</b><p>Especie, cobertura, malezas, renoval y suelo desnudo, con una calificación por potrero.</p></div>
+        <div class="it"><b>Limpieza y renovación</b><p>Superficie a limpiar, resembrar o renovar, por potrero y por prioridad.</p></div>
+        <div class="it"><b>Hacienda declarada</b><p>Existencias por categoría, en unidades ganaderas y por sector. Sin conteo.</p></div>
+        <div class="it"><b>Manejo actual</b><p>Sistema productivo, calendario, sanidad, reproducción y rotación de potreros.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="folio"><img src="img/pulso-reducida-color.svg" alt="Pulso"><span>12</span></div>
+</section>
+
+<!-- 13 · QUÉ SE CALCULA Y SE ENTREGA -->
+<section data-label="Qué se calcula y se entrega" data-screen-label="13" class="s10">
+  <div class="pag">
+    <h2 class="titulo">Qué se calcula y qué se entrega</h2>
+    <div class="cols c3">
+      <div>
+        <h3>Capacidad y balances</h3>
+        <div class="it"><b>Capacidad de carga</b><p>Unidades ganaderas por hectárea de cada potrero y sector, en verano y en invierno.</p></div>
+        <div class="it"><b>Carga actual</b><p>La hacienda declarada contra la capacidad: dónde sobra pasto y dónde hay sobrecarga.</p></div>
+        <div class="it"><b>Balance forrajero</b><p>Oferta de pasto mes a mes contra el consumo del rodeo.</p></div>
+        <div class="it"><b>Balance hídrico</b><p>Agua disponible contra el consumo en el mes más seco, por sector.</p></div>
+        <div class="it"><b>Qué limita primero</b><p>Si el techo de carga lo pone el pasto o el agua, sector por sector.</p></div>
+      </div>
+      <div>
+        <h3>Diagnóstico y potencial</h3>
+        <div class="it"><b>Puntos críticos</b><p>Lo que hoy frena la producción o pone en riesgo la hacienda, por urgencia.</p></div>
+        <div class="it"><b>Mejoras posibles</b><p>Aguadas, divisiones, limpieza, renovación y rotación, con su efecto y su prioridad.</p></div>
+        <div class="it"><b>Potencial productivo</b><p>Carga y kilos de carne por hectárea y totales: los actuales y los que se alcanzan con las mejoras.</p></div>
+        <div class="it"><b>Resultado productivo en USD</b><p>La producción valorizada por hectárea y para todo el campo: actual, potencial y la brecha.</p></div>
+      </div>
+      <div>
+        <h3>Qué se entrega</h3>
+        <ul class="ent">
+          <li><b>Informe de diagnóstico</b>En PDF, con su memoria de cálculo.</li>
+          <li><b>Resumen ejecutivo</b>Una hoja.</li>
+          <li><b>Mapa del diagnóstico</b>En Google Earth y en PDF.</li>
+          <li><b>Planilla de potreros y balances</b>En Excel, mes a mes y por sector.</li>
+          <li><b>Mejoras priorizadas</b>Qué hacer, en qué orden y con qué efecto.</li>
+          <li><b>Registro fotográfico</b>Georreferenciado, por sector.</li>
+          <li><b>Reunión de resultados</b>Con la empresa y su equipo.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="folio"><img src="img/pulso-reducida-color.svg" alt="Pulso"><span>13</span></div>
+</section>
+
+<!-- 14 · LO QUE VA A TENER EN LA MANO (los entregables de la lámina anterior, sobre el mapa de hoy) -->
+<section data-label="En la mano" data-screen-label="14" class="s13b">
+  <div class="pag">
+    <h2 class="titulo">Lo que va a tener en la mano</h2>
+    <p class="sub">Su campo entero, potrero por potrero, en Google Earth, en PDF y en Excel.</p>
+    <div class="g10">
+      <div>
+        <div class="mapa">
+          <img src="img/mapa-retiros.svg" alt="Potreros de Palo Santo por retiro">
+          <span class="lb" style="left:11.9%;top:45.6%">Retiro 4</span>
+          <span class="lb" style="left:46.6%;top:36.4%">Retiro 2</span>
+          <span class="lb" style="left:43.9%;top:78.2%">Retiro 1</span>
+          <span class="lb" style="left:73.9%;top:44.9%">Central</span>
+          <span class="lb" style="left:89.8%;top:56.2%">Retiro 3</span>
+        </div>
+      </div>
+      <div class="mano">
+        <h4>Cada potrero</h4>
+        <ul><li>Superficie, aguada y estado de la pastura</li><li>Capacidad de carga, en verano y en invierno</li><li>Las mejoras que necesita, con su prioridad</li></ul>
+        <h4>Cada retiro</h4>
+        <ul><li>Qué limita primero: el pasto o el agua</li><li>El balance de pasto y el de agua</li></ul>
+        <h4>Todo el campo</h4>
+        <ul><li>Kilos de carne y resultado en USD, hoy y con las mejoras</li></ul>
+      </div>
+    </div>
+    <p class="fuente abajo">Mapa de potreros de hoy. El del diagnóstico suma todo lo que se releva en la visita.</p>
+  </div>
+  <div class="folio"><img src="img/pulso-reducida-color.svg" alt="Pulso"><span>14</span></div>
+</section>
+
+<!-- 15 · COTIZACIÓN -->
+<section data-label="Cotización" data-screen-label="15" class="s11">
+  <div class="pag">
+    <h2 class="titulo">Honorarios y próximos pasos</h2>
+    <div class="g16">
+      <div>
+        <table class="cot">
+          <thead><tr><th>Concepto</th><th>Al iniciar</th><th>Contra entrega</th><th>Total</th></tr></thead>
+          <tbody>
+            <tr><td><b>Relevamiento y diagnóstico</b><span>Cuatro jornadas en el campo y tres de procesamiento</span></td><td>USD 2.750</td><td>USD 2.750</td><td>USD 5.500</td></tr>
+            <tr><td><b>Movilidad</b><span>1.750 km, viaje desde Asunción y recorrida del campo</span></td><td>USD 1.100</td><td>—</td><td>USD 1.100</td></tr>
+            <tr class="t"><td>Total · IVA incluido</td><td></td><td></td><td>USD 6.600</td></tr>
+          </tbody>
+        </table>
+        <p class="valid" style="margin-top:22px;font-size:24px;color:var(--navy)">Equivale a USD 0,28 por hectárea de pastura, por única vez.</p>
+        <p class="valid">Válida hasta el 16/01/2027.</p>
+      </div>
+      <div class="cond">
+        <div class="fil"><span>Plazo</span><p>El informe se entrega a las 2 semanas de terminada la visita; la versión final, acreditado el pago.</p></div>
+        <div class="fil"><span>Incluye</span><p>La visita, el procesamiento, una ronda de ajustes del informe y la reunión de resultados.</p></div>
+        <div class="fil"><span>Aparte</span><p>El conteo y la auditoría de hacienda, cuando la empresa decida encararlos.</p></div>
+        <div class="fil"><span>Para empezar</span><p>La confirmación por correo y el pago inicial. Con eso acordamos la fecha de la visita.</p></div>
+      </div>
+    </div>
+    <div class="firmas">
+      <div><b>Gustavo Guerreros</b>Ing. Zoot., MBA en Agronegocios<br>+595 981 109555</div>
+      <div><b>Emilio Benitez Sarubbi</b>Ing. Agr., M. Sc. en Agronegocios<br>+595 981 902971</div>
+    </div>
+  </div>
+  <div class="folio"><img src="img/pulso-reducida-color.svg" alt="Pulso"><span>15</span></div>
+</section>
+
+<!-- 16 · CIERRE (vuelve a la pregunta de la portada) -->
+<section data-label="Cierre" data-screen-label="16" class="s15 portada">
+  <img class="foto" src="img/portada-7787.jpg" alt="">
+  <div class="panel">
+    <img src="img/pulso-principal-color.svg" alt="Pulso Management">
+    <h1>Lo que el campo<br>puede dar</h1>
+    <div class="serv">Medido potrero por potrero, a las dos semanas de la visita.</div>
+  </div>
+</section>
+
+</deck-stage>
+<script src="deck-stage.js"></script>
+<button id="presentar" type="button" title="Pantalla completa (tecla F). Se sale con Esc.">
+  <svg viewBox="0 0 256 256" fill="currentColor"><path d="M216,48V88a8,8,0,0,1-16,0V56H168a8,8,0,0,1,0-16h40A8,8,0,0,1,216,48ZM88,200H56V168a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H88a8,8,0,0,0,0-16Zm120-40a8,8,0,0,0-8,8v32H168a8,8,0,0,0,0,16h40a8,8,0,0,0,8-8V168A8,8,0,0,0,208,160ZM88,40H48a8,8,0,0,0-8,8V88a8,8,0,0,0,16,0V56H88a8,8,0,0,0,0-16Z"/></svg>
+  Presentar
+</button>
+<script>
+  (function(){
+    var b=document.getElementById('presentar'), ds=document.querySelector('deck-stage');
+    function entrar(){ (document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen).call(document.documentElement); }
+    b.addEventListener('click',entrar);
+    document.addEventListener('fullscreenchange',function(){
+      var on=!!document.fullscreenElement; b.hidden=on;
+      if(on){ds.setAttribute('no-rail','');}else{ds.removeAttribute('no-rail');}
+    });
+    window.addEventListener('keydown',function(e){
+      if((e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+        if(document.fullscreenElement){document.exitFullscreen();}else{entrar();}
+      }
+    });
+  })();
+</script>
+</body>
+</html>
