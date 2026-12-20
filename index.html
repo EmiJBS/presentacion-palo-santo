@@ -116,9 +116,13 @@
   .pot.ocho{margin-top:28px}
   .pot.ocho .pr.c{padding:8px 0}
   .pot.quince{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;column-gap:72px}
+  .pot.quince .gh{margin:0 0 6px;padding-bottom:12px;border-bottom:3px solid var(--navy);font-weight:500;font-size:30px;line-height:1.15;letter-spacing:-.015em;color:var(--navy)}
+  .pot.quince .pr.c:first-of-type{border-top:0}
+  .pot.quince .gh.g2{margin-top:44px}
+  .pot.quince .pr.todas .bar{background:var(--oxford-deep)}
+  .pot.quince .pr.todas span,.pot.quince .pr.todas b{font-weight:600}
   .pot.quince .pr.cc .bar{background:var(--oxford)}
-  .remate .sw{display:inline-block;width:30px;height:30px;background:var(--oxford);margin-right:16px;vertical-align:-4px}
-  .pot.quince .pr.c{grid-template-columns:190px 1fr 190px;column-gap:24px;padding:8px 0}
+  .pot.quince .pr.c{grid-template-columns:190px 1fr 190px;column-gap:24px;padding:6px 0}
   .pr.c .bar{height:34px}
   .pr.c b{font-size:32px}
   .pr b{font-weight:500;font-size:38px;letter-spacing:-.015em;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -227,6 +231,38 @@
   .e7 .ic-e{display:block;width:48px;height:48px;color:var(--oxford-claro);margin-bottom:14px}
   .e7 b{display:block;font-size:22px;font-weight:600;line-height:1.2}
   .e7 span{display:block;margin-top:6px;font-size:18px;line-height:1.35;color:rgba(255,255,255,.78)}
+  /* 04 esquema: etapas de cada modelo */
+  .esq{margin-top:56px}
+  .esq-h,.esq-f{display:grid;grid-template-columns:470px 1fr 220px 190px;column-gap:44px;align-items:center}
+  .esq .etapas{display:grid;grid-template-columns:repeat(3,1fr);column-gap:10px}
+  .esq-h{padding-bottom:18px;border-bottom:2px solid var(--navy)}
+  .esq-h .etapas span{position:relative;font-size:27px;font-weight:600;color:var(--navy)}
+  .esq-h .etapas span+span::before{content:"→";position:absolute;left:-34px;color:var(--oxford)}
+  .esq-h .etapas span+span{padding-left:0}
+  .esq-h .u{font-size:20px;line-height:1.25;color:var(--tinta-2);text-align:right}
+  .esq-f{padding:22px 0;border-bottom:1px solid var(--filete)}
+  .esq-f .etapas i{display:block;height:46px;background:#EEF2F7}
+  .esq-f .etapas i.on{background:var(--oxford-claro)}
+  .esq-f.cc .etapas i.on{background:var(--navy)}
+  .esq .mod{font-size:31px;line-height:1.2;color:var(--navy)}
+  .esq .mod small{display:block;margin-top:6px;font-size:19px;color:var(--tinta-2)}
+  .esq-f.cc .mod{font-weight:600}
+  .esq-f.cc .mod small{font-weight:400;color:var(--oxford-deep)}
+  .esq .mg{font-size:72px;font-weight:400;line-height:1;letter-spacing:-.035em;color:var(--navy);text-align:right;font-variant-numeric:tabular-nums}
+  .esq .kg{font-size:52px;font-weight:400;line-height:1;letter-spacing:-.03em;color:var(--oxford-deep);text-align:right;font-variant-numeric:tabular-nums}
+  /* 09 cuenta */
+  .puente .cuenta{margin-top:56px;padding-top:0;border-top:0;max-width:960px}
+  .cuenta .ec{display:grid;grid-template-columns:64px auto 1fr;column-gap:22px;align-items:baseline;padding:14px 0}
+  .cuenta .ec i{font-style:normal;font-size:52px;line-height:1;color:var(--oxford)}
+  .cuenta .ec b{display:block;margin:0;font-weight:400;font-size:68px;line-height:1;letter-spacing:-.03em;color:var(--navy);font-variant-numeric:tabular-nums}
+  .cuenta .ec span{display:block;margin:0;font-size:28px;color:var(--tinta-2)}
+  .cuenta .ec.res{margin-top:10px;padding-top:26px;border-top:2px solid var(--navy)}
+  .cuenta .ec.res b{font-size:112px;letter-spacing:-.045em}
+  .cuenta .ec.res span{grid-column:2/4;margin-top:14px;font-size:28px;color:var(--navy)}
+  /* 10 centrada */
+  .s07 .pag{justify-content:center;padding-bottom:160px;text-align:center}
+  .s07 .dos{margin:72px auto 0;max-width:1340px}
+  .s07 .dos>div,.s07 .dos>div:first-child{padding:0 80px}
 </style>
 </head>
 <body>
@@ -307,26 +343,20 @@
 <section data-label="Cuánto ganan y producen" data-screen-label="04" class="s04">
   <div class="pag">
     <h2 class="titulo">Cuánto ganan y cuánto producen</h2>
-    <p class="sub">Margen bruto antes del alquiler de la tierra y kilos de carne, por hectárea ganadera. Empresas del Chaco que ganan.</p>
-    <div class="m4">
-      <div><h3>Recría</h3><span class="k g">121<small>US$/ha</small></span><hr><span class="k p">193<small>kg/ha</small></span><p class="n">6 cierres de 6 empresas</p></div>
-      <div><h3>Recría y terminación a pasto</h3><span class="k g">155<small>US$/ha</small></span><hr><span class="k p">132<small>kg/ha</small></span><p class="n">11 cierres de 8 empresas</p></div>
-      <div><h3>Ciclo completo</h3><span class="k g">131<small>US$/ha</small></span><hr><span class="k p">113<small>kg/ha</small></span><p class="n">15 cierres de 9 empresas</p></div>
-      <div><h3>Cría</h3><span class="k g">110<small>US$/ha</small></span><hr><span class="k p">102<small>kg/ha</small></span><p class="n">3 cierres de 2 empresas</p></div>
-    </div>
+    <p class="sub">Qué etapas hace cada modelo, cuánto gana y cuánta carne produce, por hectárea ganadera.</p>
+    <div class="esq"><div class="esq-h"><span></span><div class="etapas"><span>Cría</span><span>Recría</span><span>Terminación</span></div><span class="u">Margen bruto<br>US$/ha</span><span class="u">Carne<br>kg/ha</span></div><div class="esq-f"><span class="mod">Cría<small>3 cierres de 2 empresas</small></span><div class="etapas"><i class="on"></i><i></i><i></i></div><b class="mg">110</b><b class="kg">102</b></div><div class="esq-f"><span class="mod">Recría<small>6 cierres de 6 empresas</small></span><div class="etapas"><i></i><i class="on"></i><i></i></div><b class="mg">121</b><b class="kg">193</b></div><div class="esq-f"><span class="mod">Recría y terminación a pasto<small>11 cierres de 8 empresas</small></span><div class="etapas"><i></i><i class="on"></i><i class="on"></i></div><b class="mg">155</b><b class="kg">132</b></div><div class="esq-f cc"><span class="mod">Ciclo completo<small>Como Palo Santo · 15 cierres de 9 empresas</small></span><div class="etapas"><i class="on"></i><i class="on"></i><i class="on"></i></div><b class="mg">131</b><b class="kg">113</b></div></div>
     <p class="fuente abajo">Cierres de gestión de empresas ganaderas del Chaco con margen positivo, ejercicios 2023-24 y 2024-25. En US$ al tipo de cambio promedio de cada ejercicio, sin la tenencia. El alquiler de la tierra, unos 50 US$/ha, no está descontado.</p>
   </div>
   <div class="folio"><img src="img/pulso-reducida-color.svg" alt="Pulso"><span>4</span></div>
 </section>
 
-<!-- 05 · 2025-26: 15 empresas (detalle en .claude/bitacora.md) -->
+<!-- 05 · 2025-26: 15 empresas, ciclo completo aparte (detalle en .claude/bitacora.md) -->
 <section data-label="Este año" data-screen-label="05" class="s04c">
   <div class="pag">
     <h2 class="titulo">Este año, las quince ganaron</h2>
     <p class="sub">Ejercicio 2025-26. Margen bruto por hectárea ganadera de quince empresas del Chaco.</p>
-    <div class="pot quince"><div class="col"><div class="pr c cc"><span>Empresa A</span><div class="bar" style="width:100%"></div><b>274 US$/ha</b></div><div class="pr c cc"><span>Empresa B</span><div class="bar" style="width:98%"></div><b>269 US$/ha</b></div><div class="pr c"><span>Empresa C</span><div class="bar" style="width:98%"></div><b>268 US$/ha</b></div><div class="pr c cc"><span>Empresa D</span><div class="bar" style="width:83%"></div><b>227 US$/ha</b></div><div class="pr c cc"><span>Empresa E</span><div class="bar" style="width:80%"></div><b>218 US$/ha</b></div><div class="pr c"><span>Empresa F</span><div class="bar" style="width:78%"></div><b>214 US$/ha</b></div><div class="pr c"><span>Empresa G</span><div class="bar" style="width:71%"></div><b>195 US$/ha</b></div><div class="pr c"><span>Empresa H</span><div class="bar" style="width:65%"></div><b>178 US$/ha</b></div></div><div class="col"><div class="pr c"><span>Empresa I</span><div class="bar" style="width:62%"></div><b>170 US$/ha</b></div><div class="pr c"><span>Empresa J</span><div class="bar" style="width:56%"></div><b>155 US$/ha</b></div><div class="pr c cc"><span>Empresa K</span><div class="bar" style="width:56%"></div><b>152 US$/ha</b></div><div class="pr c"><span>Empresa L</span><div class="bar" style="width:48%"></div><b>131 US$/ha</b></div><div class="pr c"><span>Empresa M</span><div class="bar" style="width:41%"></div><b>112 US$/ha</b></div><div class="pr c"><span>Empresa N</span><div class="bar" style="width:37%"></div><b>102 US$/ha</b></div><div class="pr c"><span>Empresa O</span><div class="bar" style="width:18%"></div><b>48 US$/ha</b></div><div class="pr c top"><span>Promedio</span><div class="bar" style="width:68%"></div><b>187 US$/ha</b></div></div></div>
-    <p class="remate abajo"><i class="sw"></i>Las de ciclo completo, el modelo de Palo Santo: 229 US$/ha.</p>
-    <p class="fuente" style="margin-top:24px">Gestiones 2025-26 de quince empresas ganaderas del Chaco, todas con la misma metodología. Promedio ponderado por hectárea ganadera. Antes del alquiler de la tierra, sin la tenencia. Ciclo completo: las cinco empresas con ese modelo.</p>
+    <div class="pot quince"><div class="col"><h3 class="gh">Ciclo completo, como Palo Santo</h3><div class="pr c cc"><span>Empresa A</span><div class="bar" style="width:100%"></div><b>274 US$/ha</b></div><div class="pr c cc"><span>Empresa B</span><div class="bar" style="width:98%"></div><b>269 US$/ha</b></div><div class="pr c cc"><span>Empresa C</span><div class="bar" style="width:83%"></div><b>227 US$/ha</b></div><div class="pr c cc"><span>Empresa D</span><div class="bar" style="width:80%"></div><b>218 US$/ha</b></div><div class="pr c cc"><span>Empresa E</span><div class="bar" style="width:56%"></div><b>152 US$/ha</b></div><div class="pr c top"><span>Promedio</span><div class="bar" style="width:84%"></div><b>229 US$/ha</b></div><h3 class="gh g2">Las quince juntas</h3><div class="pr c todas"><span>Promedio</span><div class="bar" style="width:69%"></div><b>187 US$/ha</b></div></div><div class="col"><h3 class="gh">Las otras diez</h3><div class="pr c"><span>Empresa F</span><div class="bar" style="width:98%"></div><b>268 US$/ha</b></div><div class="pr c"><span>Empresa G</span><div class="bar" style="width:78%"></div><b>214 US$/ha</b></div><div class="pr c"><span>Empresa H</span><div class="bar" style="width:71%"></div><b>195 US$/ha</b></div><div class="pr c"><span>Empresa I</span><div class="bar" style="width:65%"></div><b>178 US$/ha</b></div><div class="pr c"><span>Empresa J</span><div class="bar" style="width:62%"></div><b>170 US$/ha</b></div><div class="pr c"><span>Empresa K</span><div class="bar" style="width:56%"></div><b>155 US$/ha</b></div><div class="pr c"><span>Empresa L</span><div class="bar" style="width:48%"></div><b>131 US$/ha</b></div><div class="pr c"><span>Empresa M</span><div class="bar" style="width:41%"></div><b>112 US$/ha</b></div><div class="pr c"><span>Empresa N</span><div class="bar" style="width:37%"></div><b>102 US$/ha</b></div><div class="pr c"><span>Empresa O</span><div class="bar" style="width:18%"></div><b>48 US$/ha</b></div></div></div>
+        <p class="fuente abajo">Gestiones 2025-26 de quince empresas ganaderas del Chaco, todas con la misma metodología. Promedios ponderados por hectárea ganadera. Antes del alquiler de la tierra, sin la tenencia.</p>
   </div>
   <div class="folio"><img src="img/pulso-reducida-color.svg" alt="Pulso"><span>5</span></div>
 </section>
@@ -404,13 +434,13 @@
   <div class="folio"><img src="img/pulso-reducida-color.svg" alt="Pulso"><span>8</span></div>
 </section>
 
-<!-- 09 · PUENTE: EL NÚMERO DE PALO SANTO (23.590 ha × 10 US$/ha) -->
+<!-- 09 · PUENTE: EL NÚMERO DE PALO SANTO (10 US$/ha × 23.590 ha = USD 235.900, redondeado 236.000) -->
 <section data-label="El número de Palo Santo" data-screen-label="09" class="s08b puente">
   <div class="foto-p"></div>
   <div class="der">
     <h2>¿Cuál es el número<br>de Palo Santo?</h2>
     <p class="lead">Lo deciden su pasto, su agua, sus potreros y su hacienda, retiro por retiro. Eso es lo que mide el diagnóstico.</p>
-    <div class="ancla"><b>USD 236.000</b><span>por año, por cada 10 dólares de diferencia en el margen por hectárea, en sus 23.590 ha</span></div>
+    <div class="ancla cuenta"><div class="ec"><i></i><b>10 US$/ha</b><span>más de margen</span></div><div class="ec"><i>×</i><b>23.590 ha</b><span>de pastura</span></div><div class="ec res"><i>=</i><b>USD 236.000</b><span>más por año</span></div></div>
   </div>
 </section>
 
@@ -464,11 +494,11 @@
     <div class="g2x">
       <div>
         <div class="gr"><h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18.5l-3 -1.5l-6 3v-13l6 -3l6 3l6 -3v7.5" /><path d="M9 4v13" /><path d="M15 7v5.5" /><path d="M21.121 20.121a3 3 0 1 0 -4.242 0c.418 .419 1.125 1.045 2.121 1.879c1.051 -.89 1.759 -1.516 2.121 -1.879z" /><path d="M19 18v.01" /></svg><span>El establecimiento</span></h3><p><b>Cada potrero:</b> superficie, aguada y estado</p><p><b>Uso del suelo:</b> pastura, monte y caminos</p></div>
-        <div class="gr"><h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v4h16v-4z" /><path d="M6 16v4h4v-4m0 -4v-6l-2 -2l-2 2v6" /><path d="M14 16v4h4v-4m0 -4v-6l-2 -2l-2 2v6" /></svg><span>Infraestructura</span></h3><p><b>Alambrados:</b> tramos a reparar</p><p><b>Corrales y mangas:</b> cepo y balanza</p><p><b>Caminos:</b> lo que corta la lluvia</p><p><b>Casco y retiros:</b> viviendas, galpones y energía</p><p><b>Maquinarias y equipos:</b> inventario y estado</p></div>
+        <div class="gr"><h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v4h16v-4z" /><path d="M6 16v4h4v-4m0 -4v-6l-2 -2l-2 2v6" /><path d="M14 16v4h4v-4m0 -4v-6l-2 -2l-2 2v6" /></svg><span>Infraestructura</span></h3><p><b>Alambrados:</b> estado, perimetrales e internos</p><p><b>Corrales y mangas:</b> estado, capacidad, cepo y balanza</p><p><b>Caminos y accesos:</b> estado y transitabilidad</p><p><b>Viviendas e instalaciones:</b> casco, retiros, galpones y energía</p><p><b>Maquinarias y equipos:</b> inventario y estado</p></div>
       </div>
       <div>
-        <div class="gr"><h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.502 19.423c2.602 2.105 6.395 2.105 8.996 0c2.602 -2.105 3.262 -5.708 1.566 -8.546l-4.89 -7.26c-.42 -.625 -1.287 -.803 -1.936 -.397a1.376 1.376 0 0 0 -.41 .397l-4.893 7.26c-1.695 2.838 -1.035 6.441 1.567 8.546z" /></svg><span>Agua</span></h3><p><b>Aguadas:</b> tajamares, tanques, pozos y bombas</p><p><b>Capacidad:</b> días de agua con el rodeo actual</p><p><b>Cobertura:</b> potreros sin agua propia</p></div>
-        <div class="gr"><h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a10 10 0 1 0 20 0" /><path d="M12 19a10 10 0 0 1 10 -10" /><path d="M2 9a10 10 0 0 1 10 10" /><path d="M12 4a9.7 9.7 0 0 1 2.99 7.5" /><path d="M9.01 11.5a9.7 9.7 0 0 1 2.99 -7.5" /></svg><span>Pasturas y hacienda</span></h3><p><b>Pasturas:</b> especie, cobertura, malezas y renoval</p><p><b>Limpieza y renovación:</b> superficie y prioridad</p><p><b>Hacienda:</b> existencias declaradas por categoría</p><p><b>Manejo:</b> calendario, sanidad y rotación</p></div>
+        <div class="gr"><h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.502 19.423c2.602 2.105 6.395 2.105 8.996 0c2.602 -2.105 3.262 -5.708 1.566 -8.546l-4.89 -7.26c-.42 -.625 -1.287 -.803 -1.936 -.397a1.376 1.376 0 0 0 -.41 .397l-4.893 7.26c-1.695 2.838 -1.035 6.441 1.567 8.546z" /></svg><span>Agua</span></h3><p><b>Aguadas:</b> tajamares, tanques, pozos y bombas</p><p><b>Capacidad:</b> días de agua con el rodeo actual</p><p><b>Cobertura:</b> qué parte del campo cubre la red de agua</p></div>
+        <div class="gr"><h3><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a10 10 0 1 0 20 0" /><path d="M12 19a10 10 0 0 1 10 -10" /><path d="M2 9a10 10 0 0 1 10 10" /><path d="M12 4a9.7 9.7 0 0 1 2.99 7.5" /><path d="M9.01 11.5a9.7 9.7 0 0 1 2.99 -7.5" /></svg><span>Pasturas y hacienda</span></h3><p><b>Pasturas:</b> especie, cobertura y enmalezamiento</p><p><b>Limpieza y renovación:</b> superficie y prioridad</p><p><b>Hacienda:</b> existencias declaradas por categoría</p><p><b>Manejo:</b> calendario, sanidad y rotación</p></div>
       </div>
     </div>
   </div>
