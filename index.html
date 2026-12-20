@@ -356,6 +356,53 @@
   .doc .mf i{display:block;height:8px;border-radius:4px;background:#E3E9F1}
   .doc .mf u{text-decoration:none;letter-spacing:2px;color:var(--navy);font-size:14px}
   .ilus{margin:26px 0 0;font-size:18px;color:var(--tinta-2);text-align:right}
+
+  /* 02 esquema en cascada */
+  .wf2{display:grid;grid-template-columns:1fr 1fr;column-gap:104px;margin-top:48px;flex:1;min-height:0}
+  .wf{display:flex;flex-direction:column}
+  .wf h3{display:flex;align-items:center;gap:18px;margin:0 0 20px;font-weight:500;font-size:34px;letter-spacing:-.015em;color:var(--navy)}
+  .wf h3 b{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--navy);color:#FFFFFF;font-size:26px;font-weight:500}
+  .wf .filas{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+  .wf .r{display:grid;grid-template-columns:330px 1fr;column-gap:28px;align-items:center}
+  .wf .r .l{font-size:25px;line-height:1.2;font-weight:600;color:var(--navy)}
+  .wf .r .l small{display:block;margin-top:3px;font-size:17px;font-weight:400;color:var(--tinta-2)}
+  .wf .r .b{position:relative;height:34px}
+  .wf .r .b i{position:absolute;top:0;bottom:0;background:var(--oxford)}
+  .wf .r.men .l{font-weight:400;font-size:23px;color:var(--tinta)}
+  .wf .r.men .b i{background:repeating-linear-gradient(135deg,#C3CEDC 0 6px,#E6EBF2 6px 12px)}
+  .wf .r.mas .l{font-size:23px}
+  .wf .r.mas .b i{background:var(--oxford-claro)}
+  .wf .r.fin .b i{background:var(--navy)}
+  .wf .r.fin .l{font-size:27px}
+  .wf .grp{margin:0 0 -4px;font-size:18px;color:var(--tinta-2)}
+  /* 03 cada pregunta con su respuesta */
+  .pq{display:grid;grid-template-columns:repeat(3,1fr);column-gap:48px;margin-top:72px;flex:1;min-height:0}
+  .pq .col{display:flex;flex-direction:column}
+  .pq .q{display:flex;align-items:center;min-height:230px;padding:32px 40px;background:var(--suave);font-size:44px;line-height:1.15;font-weight:500;letter-spacing:-.015em;color:var(--navy)}
+  .pq .a{position:relative;padding:80px 8px 0}
+  .pq .a::before{content:"";position:absolute;left:48px;top:0;border-left:22px solid transparent;border-right:22px solid transparent;border-top:24px solid var(--suave)}
+  .pq .a b{display:block;font-weight:400;font-size:96px;line-height:.85;letter-spacing:-.04em;color:var(--oxford)}
+  .pq .a h4{margin:24px 0 0;font-size:36px;font-weight:600;line-height:1.2;color:var(--navy)}
+  .pq .a p{margin-top:14px;font-size:29px;line-height:1.42}
+  /* 10 con el logo */
+  .s07 .logo10{display:block;height:92px;margin:0 auto 52px}
+  .s07 .dos{margin-top:56px}
+  .s07 .dos .n{font-size:96px}
+  .s07 .dos h3{margin-top:24px}
+  .s07 .folio img{visibility:hidden}
+  /* 15 próximos pasos (clase propia: .pasos es de la 11) */
+  .pp15{position:relative;list-style:none;margin:64px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);column-gap:56px}
+  .pp15::before{content:"";position:absolute;left:0;right:0;top:47px;height:2px;background:var(--oxford-claro)}
+  .pp15 li{display:block;margin:0;padding:0;border:0}
+  .pp15 .ic{position:relative;display:flex;align-items:center;justify-content:center;width:96px;height:96px;border-radius:50%;background:var(--navy);color:#FFFFFF}
+  .pp15 .ic svg{width:50px;height:50px}
+  .pp15 .cu{display:block;margin-top:32px;font-size:24px;font-weight:600;color:var(--oxford-deep)}
+  .pp15 h4{margin:6px 0 0;font-size:38px;font-weight:600;line-height:1.15;letter-spacing:-.01em;color:var(--navy)}
+  .pp15 p{margin-top:16px;font-size:27px;line-height:1.42}
+  .extra{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;margin-top:auto}
+  .extra div{padding:28px 36px;background:var(--suave)}
+  .extra span{display:block;font-size:24px;font-weight:600;color:var(--oxford-deep)}
+  .extra p{margin-top:8px;font-size:23px;line-height:1.42}
 </style>
 </head>
 <body>
@@ -376,36 +423,33 @@
   <div class="pag">
     <h2 class="titulo">Cómo medimos</h2>
     <p class="sub">Primero cada actividad, después la empresa.</p>
-    <div class="g2">
-      <div>
-        <h3>En cada actividad</h3>
-        <ul class="esc">
-          <li><i></i><span>Ventas − compras ± diferencia de inventario</span></li>
-          <li class="st"><i>=</i><span>Ingreso neto</span></li>
-          <li><i>−</i><span>Gastos directos variables<small>Sanidad, suplementación, alimentación</small></span></li>
-          <li class="st"><i>=</i><span>Contribución marginal</span></li>
-          <li><i>−</i><span>Gastos directos fijos<small>Personal, mantenimiento, arrendamiento de la tierra</small></span></li>
-          <li class="st"><i>=</i><span>Margen bruto</span></li>
-          <li><i>−</i><span>Amortizaciones ± tenencia</span></li>
-          <li class="fin"><i>=</i><span>Margen bruto total</span></li>
-        </ul>
-      </div>
-      <div>
-        <h3>En la empresa</h3>
-        <div class="acts">
-          <div>Ganadería<small>Cría, recría, terminación</small></div>
-          <div>Cabaña<small>Vende sus toros a la cría</small></div>
-          <div>Maquinarias<small>Cobra sus trabajos</small></div>
-          <div>Inmobiliaria<small>Cobra el arrendamiento</small></div>
+    <div class="wf2">
+      <div class="wf">
+        <h3><b>1</b>En cada actividad</h3>
+        <div class="filas">
+          <div class="r res"><div class="l">Ingreso neto<small>Ventas − compras ± diferencia de inventario</small></div><div class="b"><i style="left:0%;width:100%"></i></div></div>
+          <div class="r men"><div class="l">− Gastos directos variables<small>Sanidad, suplementación, alimentación</small></div><div class="b"><i style="left:76%;width:24%"></i></div></div>
+          <div class="r res"><div class="l">Contribución marginal</div><div class="b"><i style="left:0%;width:76%"></i></div></div>
+          <div class="r men"><div class="l">− Gastos directos fijos<small>Personal, mantenimiento, arrendamiento</small></div><div class="b"><i style="left:54%;width:22%"></i></div></div>
+          <div class="r res"><div class="l">Margen bruto</div><div class="b"><i style="left:0%;width:54%"></i></div></div>
+          <div class="r men"><div class="l">− Amortizaciones ± tenencia</div><div class="b"><i style="left:44%;width:10%"></i></div></div>
+          <div class="r fin"><div class="l">Margen bruto total</div><div class="b"><i style="left:0%;width:44%"></i></div></div>
         </div>
-        <p class="acts-nota">Cada una con su propio margen bruto.</p>
-        <ul class="esc">
-          <li class="st"><i>Σ</i><span>Márgenes brutos de las actividades</span></li>
-          <li><i>−</i><span>Gastos de administración y estructura</span></li>
-          <li class="st"><i>=</i><span>Resultado operativo</span></li>
-          <li><i>−</i><span>Intereses e impuestos</span></li>
-          <li class="fin"><i>=</i><span>Resultado neto</span></li>
-        </ul>
+      </div>
+      <div class="wf">
+        <h3><b>2</b>En la empresa</h3>
+        <div class="filas">
+          <p class="grp">El margen bruto de cada actividad:</p>
+          <div class="r mas"><div class="l">Ganadería<small>Cría, recría, terminación</small></div><div class="b"><i style="left:0%;width:56%"></i></div></div>
+          <div class="r mas"><div class="l">Cabaña<small>Vende sus toros a la cría</small></div><div class="b"><i style="left:56%;width:16%"></i></div></div>
+          <div class="r mas"><div class="l">Maquinarias<small>Cobra sus trabajos</small></div><div class="b"><i style="left:72%;width:14%"></i></div></div>
+          <div class="r mas"><div class="l">Inmobiliaria<small>Cobra el arrendamiento</small></div><div class="b"><i style="left:86%;width:14%"></i></div></div>
+          <div class="r res"><div class="l">Suma de márgenes brutos</div><div class="b"><i style="left:0%;width:100%"></i></div></div>
+          <div class="r men"><div class="l">− Administración y estructura</div><div class="b"><i style="left:80%;width:20%"></i></div></div>
+          <div class="r res"><div class="l">Resultado operativo</div><div class="b"><i style="left:0%;width:80%"></i></div></div>
+          <div class="r men"><div class="l">− Intereses e impuestos</div><div class="b"><i style="left:64%;width:16%"></i></div></div>
+          <div class="r fin"><div class="l">Resultado neto</div><div class="b"><i style="left:0%;width:64%"></i></div></div>
+        </div>
       </div>
     </div>
   </div>
@@ -416,17 +460,10 @@
 <section data-label="Por qué así" data-screen-label="03" class="s03">
   <div class="pag">
     <h2 class="titulo">Por qué medimos así</h2>
-    <div class="g3">
-      <div class="preg">
-        <p>¿Ganamos o perdimos este año?</p>
-        <p>¿Por qué?</p>
-        <p>¿Qué corregir y qué mantener?</p>
-      </div>
-      <ol class="raz">
-        <li><b>1</b><div><h4>Lo producido, separado del precio</h4><p>La tenencia va aparte: el margen muestra lo que produjo el campo, no lo que subió la hacienda.</p></div></li>
-        <li><b>2</b><div><h4>Cada negocio con su margen</h4><p>La tierra, las maquinarias y la cabaña cobran lo que dan a precio de mercado. Así se ve qué negocio gana.</p></div></li>
-        <li><b>3</b><div><h4>Por hectárea y con normas comunes</h4><p>Se compara contra otras empresas y entre los retiros del mismo campo.</p></div></li>
-      </ol>
+    <div class="pq">
+      <div class="col"><p class="q">¿Ganamos o perdimos este año?</p><div class="a"><b>1</b><h4>Lo producido, separado del precio</h4><p>La tenencia va aparte: el margen muestra lo que produjo el campo, no lo que subió la hacienda.</p></div></div>
+      <div class="col"><p class="q">¿Por qué?</p><div class="a"><b>2</b><h4>Cada negocio con su margen</h4><p>La tierra, las maquinarias y la cabaña cobran lo que dan a precio de mercado. Así se ve qué negocio gana.</p></div></div>
+      <div class="col"><p class="q">¿Qué corregir y qué mantener?</p><div class="a"><b>3</b><h4>Por hectárea y con normas comunes</h4><p>Se compara contra otras empresas y entre los retiros del mismo campo.</p></div></div>
     </div>
   </div>
   <div class="folio"><img src="img/pulso-reducida-color.svg" alt="Pulso"><span>3</span></div>
@@ -540,6 +577,7 @@
 <!-- 10 · QUÉ HACEMOS (texto de la presentación de servicios; sin registros e informes) -->
 <section data-label="Qué hacemos" data-screen-label="10" class="s07">
   <div class="pag">
+    <img class="logo10" src="img/pulso-principal-color.svg" alt="Pulso Management">
     <h2 class="titulo">Qué hacemos</h2>
     <div class="dos">
       <div><span class="n">1</span><h3>Proyectos<br>de inversión</h3><p>Les decimos si el proyecto se paga, armamos la carpeta y la presentamos al banco.</p><p class="para">Para quien va a invertir y necesita un crédito.</p></div>
@@ -642,29 +680,20 @@
   <div class="folio"><img src="img/pulso-reducida-color.svg" alt="Pulso"><span>14</span></div>
 </section>
 
-<!-- 15 · COTIZACIÓN (Emilio 20/12: total 8.800 = 7.600 relevamiento y diagnóstico + 1.200 movilidad con 100 de hotel; sin firmas, sin jornadas ni km) -->
-<section data-label="Cotización" data-screen-label="15" class="s11">
+<!-- 15 · PRÓXIMOS PASOS (Emilio 20/12: los honorarios van en la propuesta impresa, no en pantalla; la lámina con el precio quedó en el scratchpad: lamina15-con-precio.html) -->
+<section data-label="Próximos pasos" data-screen-label="15" class="s11">
   <div class="pag">
-    <h2 class="titulo">Honorarios y próximos pasos</h2>
-    <div class="g16 h15">
-      <div>
-        <table class="cot">
-          <thead><tr><th>Concepto</th><th>Al iniciar</th><th>Contra entrega</th><th>Total</th></tr></thead>
-          <tbody>
-            <tr><td><b>Relevamiento y diagnóstico</b><span>Equivale a USD 0,32 por hectárea evaluada, sobre 23.590 ha de pastura</span></td><td>USD 3.800</td><td>USD 3.800</td><td>USD 7.600</td></tr>
-            <tr><td><b>Movilidad</b><span>Traslados y alojamiento</span></td><td>USD 1.200</td><td>—</td><td>USD 1.200</td></tr>
-            <tr class="t"><td>Total · IVA incluido</td><td>USD 5.000</td><td>USD 3.800</td><td>USD 8.800</td></tr>
-          </tbody>
-        </table>
-        <p class="valid">Válida hasta el 16/01/2027.</p>
-      </div>
-      <div class="cond">
-        <div class="fil"><span>Plazo</span><p>El informe se entrega a las 2 semanas de terminada la visita; la versión final, acreditado el pago.</p></div>
-        <div class="fil"><span>Incluye</span><p>La visita, el procesamiento, una ronda de ajustes del informe y la reunión de resultados.</p></div>
-        <div class="fil"><span>Opcional</span><p>El cierre de gestión 2025-26: cuánto dejó el campo el ejercicio pasado, medido como en la lámina 2. Se cotiza aparte.</p></div>
-        <div class="fil"><span>Aparte</span><p>El conteo y la auditoría de hacienda, en febrero: con la vacunación de aftosa, del 15/02 al 19/03/2027, la hacienda ya pasa por los corrales.</p></div>
-        <div class="fil"><span>Para empezar</span><p>La confirmación por correo y el pago inicial. Fecha tentativa de la visita: primera quincena de enero.</p></div>
-      </div>
+    <h2 class="titulo">Próximos pasos</h2>
+    <p class="sub">Los honorarios, en la propuesta impresa.</p>
+    <ol class="pp15">
+      <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 19h-6a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v6" /><path d="M3 7l9 6l9 -6" /><path d="M15 19l2 2l4 -4" /></svg></div><span class="cu">Para empezar</span><h4>Confirmación</h4><p>Por correo, con el pago inicial.</p></li>
+      <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18.5l-3 -1.5l-6 3v-13l6 -3l6 3l6 -3v7.5" /><path d="M9 4v13" /><path d="M15 7v5.5" /><path d="M21.121 20.121a3 3 0 1 0 -4.242 0c.418 .419 1.125 1.045 2.121 1.879c1.051 -.89 1.759 -1.516 2.121 -1.879z" /><path d="M19 18v.01" /></svg></div><span class="cu">Primera quincena de enero</span><h4>Visita al campo</h4><p>Retiro por retiro, con el encargado. La fecha es tentativa.</p></li>
+      <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" /><path d="M9 9l1 0" /><path d="M9 13l6 0" /><path d="M9 17l6 0" /></svg></div><span class="cu">2 semanas después</span><h4>Informe</h4><p>El potencial, las brechas y las mejoras en orden.</p></li>
+      <li><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /><path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /></svg></div><span class="cu">Con el informe</span><h4>Reunión de resultados</h4><p>Lo recorremos con la empresa. Incluye una ronda de ajustes.</p></li>
+    </ol>
+    <div class="extra">
+      <div><span>Opcional</span><p>El cierre de gestión 2025-26: cuánto dejó el campo el ejercicio pasado, medido como en la lámina 2. Se cotiza aparte.</p></div>
+      <div><span>Aparte, en febrero</span><p>El conteo y la auditoría de hacienda, con la vacunación de aftosa (15/02 al 19/03/2027): la hacienda ya pasa por los corrales.</p></div>
     </div>
   </div>
   <div class="folio"><img src="img/pulso-reducida-color.svg" alt="Pulso"><span>15</span></div>
